@@ -8,18 +8,18 @@
 :root {
   color-scheme: light;
   --ink: #FCF5E2;
-  --body: #E8DEC6;
-  --muted: #B8A88E;
+  --body: #FCF5E2;
+  --muted: #CFB8AC;
   --red: #FCF5E2;
-  --accent: #4A010A;
-  --signal: #B3121F;
+  --accent: #FCF5E2;
+  --signal: #FCF5E2;
   --shadow: #592F23;
-  --on-cream: #1A0A08;
-  --accent-soft: #3A1E17;
-  --paper: #0B0807;
-  --surface: #17110F;
+  --on-cream: #4A010A;
+  --accent-soft: #592F23;
+  --paper: #4A010A;
+  --surface: #592F23;
   --tint: #592F23;
-  --line: #3A2E28;
+  --line: #885656;
   font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   -webkit-font-smoothing: antialiased;
   color: var(--ink);
@@ -64,7 +64,7 @@ p { line-height: 1.7; }
 textarea { min-height: 6rem; }
 .form .check { display: flex; align-items: center; gap: .6rem; }
 .form input:not([type=checkbox]):focus, textarea:focus, .form select:focus { border-color: var(--red); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
-.primary { justify-self: start; min-height: 44px; padding: .6rem 1.4rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--accent); color: var(--ink); font-weight: 700; box-shadow: 3px 3px 0 var(--shadow); transition: transform 120ms, box-shadow 120ms; }
+.primary { justify-self: start; min-height: 44px; padding: .6rem 1.4rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--accent); color: var(--on-cream); font-weight: 700; box-shadow: 3px 3px 0 var(--shadow); transition: transform 120ms, box-shadow 120ms; }
 .primary:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--shadow); }
 .primary:disabled { opacity: .6; cursor: default; }
 .link, .tab { border: 0; background: none; color: var(--red); padding: .5rem 0; }
@@ -162,13 +162,17 @@ textarea { min-height: 6rem; }
 .direct-work-edit:focus{background:var(--accent-soft)}
 .direct-work-edit:empty::before{content:attr(data-edit-placeholder);color:var(--muted)}
 dialog{border:2px solid var(--ink);border-radius:18px;background:var(--surface);color:var(--ink);padding:1.25rem;max-width:calc(100vw - 2rem);box-shadow:8px 8px 0 var(--shadow)}
-dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(74,1,10,.7)}
 dialog form{display:flex;gap:.5rem;flex-wrap:wrap}
 dialog button{background:var(--surface);border:2px solid var(--ink);border-radius:999px;padding:.45rem .9rem;font:inherit;color:var(--ink)}
-dialog button[value=yes]{background:var(--accent);color:var(--ink)}
+dialog button[value=yes]{background:var(--accent);color:var(--on-cream)}
 
 /* 孟菲斯撞色补充 */
-header { border-bottom-width: 2px; }
+header { border-bottom: 0; background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); }
+footer { border-top: 0; background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); }
+.gallery-cover { background: var(--accent); color: var(--on-cream); }
+.gallery-cover .intro-copy, .gallery-cover .sub, .gallery-cover .tag { color: var(--on-cream); }
+.gallery-cover h1, .gallery-cover h2 { color: var(--on-cream); }
 .gallery-slide { border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--shadow); }
 .gallery-rail { padding: 0 8px 14px 0; scrollbar-color: var(--ink) var(--paper); }
 .slide-link:hover, .slide-link:focus-visible { background: var(--accent-soft); }
