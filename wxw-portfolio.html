@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>wxw 作品集</title><style>
-:root{color-scheme:light;--paper:#F7F4EE;--yellow:#EFE8DD;--blue:#EFE8DD;--brown:#B4532A;--ink:#1F1B18;--red:#B4532A;--decision-grid:150px minmax(0,1fr)}
+:root{color-scheme:light;--paper:#0B0807;--yellow:#592F23;--blue:#592F23;--brown:#FCF5E2;--ink:#FCF5E2;--red:#FCF5E2;--decision-grid:150px minmax(0,1fr)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,"PingFang SC",sans-serif}
 a{color:inherit;text-decoration:none}
@@ -9,14 +9,14 @@ a:hover{color:var(--red)}
 [hidden]{display:none!important}
 header{border-top:4px solid var(--brown)}
 .intro{position:relative;isolation:isolate}
-.intro::before{content:"";z-index:-1;position:absolute;inset:1rem -12px;background:radial-gradient(ellipse at 12% 35%,#F3EEE6,transparent 60%),radial-gradient(ellipse at 96% 78%,#EFE8DD,transparent 57%);pointer-events:none}
+.intro::before{content:"";z-index:-1;position:absolute;inset:1rem -12px;background:radial-gradient(ellipse at 12% 35%,#17110F,transparent 60%),radial-gradient(ellipse at 96% 78%,#592F23,transparent 57%);pointer-events:none}
 .intro>div:first-child{padding-left:clamp(0rem,2vw,1.25rem)}
 .entry{transition:color .18s,background-color .18s}
-.work-entry>div:first-child{background:linear-gradient(145deg,#EFE8DD,#EFE8DD 63%,#F3EEE6)!important}
-.work-entry:nth-child(2)>div:first-child{background:linear-gradient(145deg,#EFE8DD,#F3EEE6)!important}
-.work-entry:hover h3,.live-entries{display:grid;gap:.5rem;margin-top:1rem}.live-entries:empty{display:none}.live-entries a{padding:.85rem 1rem;border-left:4px solid var(--blue);background:#FFFDF9}.live-entries a:hover{background:#EFE8DD}[data-profile]{white-space:pre-line;overflow-wrap:anywhere}
+.work-entry>div:first-child{background:linear-gradient(145deg,#592F23,#592F23 63%,#17110F)!important}
+.work-entry:nth-child(2)>div:first-child{background:linear-gradient(145deg,#592F23,#17110F)!important}
+.work-entry:hover h3,.live-entries{display:grid;gap:.5rem;margin-top:1rem}.live-entries:empty{display:none}.live-entries a{padding:.85rem 1rem;border-left:4px solid var(--blue);background:#17110F}.live-entries a:hover{background:#592F23}[data-profile]{white-space:pre-line;overflow-wrap:anywhere}
 .note-entry:hover{color:var(--red)}
-.note-entry:hover{background:#F3EEE6}
+.note-entry:hover{background:#17110F}
 button{cursor:pointer}
 button:disabled{cursor:default}
 .pending{max-width:720px;margin:auto;padding:2rem 1.25rem;min-height:70vh}
@@ -28,154 +28,167 @@ button:disabled{cursor:default}
 .profile-field.block{display:grid}
 .profile-field .profile-actions{display:none;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.85rem}
 .profile-field:focus-within .profile-actions,.profile-field[data-dirty] .profile-actions{display:flex}
-.profile-actions button,.visibility-dialog button{background:#EFE8DD;border:1px solid #B4532A;border-radius:.35rem;padding:.35rem .7rem;font:inherit;cursor:pointer}
-.visibility-dialog{max-width:min(25rem,calc(100vw - 2rem));border:1px solid #B4532A;border-radius:.65rem;padding:1.25rem;background:#F7F4EE;color:#1F1B18}
+.profile-actions button,.visibility-dialog button{background:#592F23;border:1px solid #3A2E28;border-radius:.35rem;padding:.35rem .7rem;font:inherit;cursor:pointer}
+.visibility-dialog{max-width:min(25rem,calc(100vw - 2rem));border:1px solid #3A2E28;border-radius:.65rem;padding:1.25rem;background:#0B0807;color:#FCF5E2}
 .visibility-dialog::backdrop{background:#291e1759}
 .visibility-dialog form{display:flex;gap:.5rem;flex-wrap:wrap}
-.visibility-dialog button:not([value=yes]){background:#F3EEE6}
-.detail-editor{max-width:720px;margin:1rem auto;border:1px solid #E3DCD0;border-radius:.6rem;background:#FFFDF9;color:#1F1B18}
-.detail-editor summary{padding:.85rem 1rem;cursor:pointer;font-weight:650;color:#B4532A}
+.visibility-dialog button:not([value=yes]){background:#17110F}
+.detail-editor{max-width:720px;margin:1rem auto;border:1px solid #3A2E28;border-radius:.6rem;background:#17110F;color:#FCF5E2}
+.detail-editor summary{padding:.85rem 1rem;cursor:pointer;font-weight:650;color:#FCF5E2}
 .detail-editor form{display:grid;gap:.9rem;padding:0 1rem 1rem}
 .detail-editor label{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
-.detail-editor input:not([type=checkbox]),.detail-editor textarea{width:100%;border:1px solid #B4532A;border-radius:.3rem;padding:.6rem;background:white;font:inherit}
-.detail-editor button{justify-self:start;border:1px solid #B4532A;border-radius:.35rem;background:#EFE8DD;padding:.55rem 1rem;font:inherit}
+.detail-editor input:not([type=checkbox]),.detail-editor textarea{width:100%;border:1px solid #3A2E28;border-radius:.3rem;padding:.6rem;background:#0B0807;font:inherit}
+.detail-editor button{justify-self:start;border:1px solid #3A2E28;border-radius:.35rem;background:#592F23;padding:.55rem 1rem;font:inherit}
 .detail-editor [role=status]:empty{display:none}
 .entry-body{white-space:pre-wrap;overflow-wrap:anywhere;margin-block:1.25rem}
 .saved-entry img,.saved-entry video{display:block;width:auto;max-width:100%;max-height:75vh;margin:1rem auto}
 @media(max-width:760px){.detail-editor{margin-inline:1rem}}
-.editable-content{cursor:text;outline:1px dashed #B4532A;outline-offset:5px;border-radius:2px}
-.editable-content:focus{outline:2px solid #B4532A;background:#F3EEE6}
-.editable-content:empty::before{content:attr(data-placeholder);color:#6B625A}
+.editable-content{cursor:text;outline:1px dashed #FCF5E2;outline-offset:5px;border-radius:2px}
+.editable-content:focus{outline:2px solid #FCF5E2;background:#17110F}
+.editable-content:empty::before{content:attr(data-placeholder);color:#B8A88E}
 .entry-body.editable-content{min-height:4rem;padding:.45rem}
-.inline-entry-tools{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;margin-block:1rem;color:#B4532A;font-size:.95rem}
-.inline-entry-tools button,.attach-entry{padding:.45rem .75rem;border:1px solid #B4532A;border-radius:.35rem;background:#EFE8DD;color:#1F1B18;font:inherit;cursor:pointer}
-.attach-entry{position:relative;background:#F3EEE6}
+.inline-entry-tools{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;margin-block:1rem;color:#FCF5E2;font-size:.95rem}
+.inline-entry-tools button,.attach-entry{padding:.45rem .75rem;border:1px solid #3A2E28;border-radius:.35rem;background:#592F23;color:#FCF5E2;font:inherit;cursor:pointer}
+.attach-entry{position:relative;background:#17110F}
 .attach-entry input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
-.attach-entry:focus-within{outline:2px solid #B4532A;outline-offset:3px}
+.attach-entry:focus-within{outline:2px solid #FCF5E2;outline-offset:3px}
 .inline-entry-tools label{display:inline-flex;align-items:center;gap:.3rem}
 .inline-entry-tools [role=status]:empty{display:none}
 .inline-entry-tools .edit-status,.attachment-settings{flex-basis:100%;margin:0}
 .attachment-settings label{display:flex;margin:.35rem 0}
-.case-status{color:#B4532A;margin:0}
-.case-player{min-height:8rem;display:grid;place-items:center;gap:.75rem;padding:1rem;border-radius:6px;background:#232323;color:#F7F4EE}
+.case-status{color:#FCF5E2;margin:0}
+.case-player{min-height:8rem;display:grid;place-items:center;gap:.75rem;padding:1rem;border-radius:6px;background:#232323;color:#0B0807}
 .case-player iframe,.case-player video,.case-player img,.saved-entry iframe{width:100%;max-height:75vh;border:0}
 .case-player iframe,.saved-entry iframe{aspect-ratio:16/9;display:block}
-.case-player a{color:#EFE8DD;text-decoration:underline}
-.inline-entry-tools input[type=url]{max-width:min(100%,22rem);min-width:0;padding:.45rem;border:1px solid #B4532A;border-radius:.35rem;font:inherit}
+.case-player a{color:#592F23;text-decoration:underline}
+.inline-entry-tools input[type=url]{max-width:min(100%,22rem);min-width:0;padding:.45rem;border:1px solid #3A2E28;border-radius:.35rem;font:inherit}
 [data-case]{white-space:pre-wrap;overflow-wrap:anywhere}
-.site-edit-toggle{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;gap:.5rem;padding:.5rem 1rem;background:#F3EEE6}
-.site-edit-toggle button,.site-visual-edit,.block-save{border:1px solid #B4532A;background:#EFE8DD;color:#1F1B18;border-radius:.3rem;padding:.3rem .55rem;font:inherit;cursor:pointer}
+.site-edit-toggle{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;gap:.5rem;padding:.5rem 1rem;background:#17110F}
+.site-edit-toggle button,.site-visual-edit,.block-save{border:1px solid #3A2E28;background:#592F23;color:#FCF5E2;border-radius:.3rem;padding:.3rem .55rem;font:inherit;cursor:pointer}
 .site-visual-edit,.block-save{display:none}
 .site-editing .site-visual-edit{display:inline-block;margin:.4rem}
-.site-editing [data-direct-edit]{cursor:text;outline:1px dashed #B4532A;outline-offset:2px;white-space:pre-wrap}
-.site-editing [data-direct-edit]:empty::before{content:"点这里填写";color:#6B625A}
+.site-editing [data-direct-edit]{cursor:text;outline:1px dashed #FCF5E2;outline-offset:2px;white-space:pre-wrap}
+.site-editing [data-direct-edit]:empty::before{content:"点这里填写";color:#B8A88E}
 .site-editing [data-direct-edit].dirty + .block-save{display:inline-block;margin-left:.4rem}
 .site-visual img,.site-visual video,.site-visual iframe{width:100%;max-height:65vh;object-fit:contain;border:0}
 .site-visual iframe{aspect-ratio:16/9}
 body:not(.site-editing) .editable-content{outline:0;cursor:inherit}
 body:not(.site-editing) .editable-content:empty::before,body:not(.site-editing) .inline-entry-tools,body:not(.site-editing) .profile-field .profile-actions{display:none}
-.home-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:1.4rem 0;border-bottom:1px solid #E3DCD0}
+.home-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:1.4rem 0;border-bottom:1px solid #3A2E28}
 .home-header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(.8rem,2.5vw,1.75rem)}
 .home-brand{font-weight:650}
-.home-location{text-align:right;color:#6B625A;font-size:.9rem}
+.home-location{text-align:right;color:#B8A88E;font-size:.9rem}
 .hello-heading{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.15;margin:0;font-weight:800}
 .hello-intro{font-size:1.1rem;line-height:1.85;max-width:32em;margin:0}
-.hero-cover{position:relative;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;border-radius:.5rem;background:linear-gradient(135deg,#EFE8DD,#EFE8DD);color:#1F1B18;font-weight:650}
+.hero-cover{position:relative;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;border-radius:.5rem;background:linear-gradient(135deg,#592F23,#592F23);color:#FCF5E2;font-weight:650}
 .hero-cover img,.hero-cover video,.hero-cover iframe{height:100%;width:100%;object-fit:cover}
-.projects{padding:2.5rem 0 5rem;border-top:1px solid #E3DCD0}
+.projects{padding:2.5rem 0 5rem;border-top:1px solid #3A2E28}
 .projects h2{font-size:2rem;margin:0 0 1.5rem}
 .projects .work-entry{max-width:36rem}
-#manage-link{font-size:.8rem;color:#6B625A}
+#manage-link{font-size:.8rem;color:#B8A88E}
 @media(max-width:700px){.home-header{grid-template-columns:1fr auto;row-gap:.85rem}.home-header nav{grid-row:2;grid-column:1/-1;justify-content:flex-start}.home-location{grid-row:1;grid-column:2}}
-:root{--orange-ink:#B4532A;--lotus:#EFE8DD;--warm-orange:#B4532A;--red:var(--orange-ink);--blue:var(--lotus)}
-body,main[data-page="home"]>div{background:#F7F4EE}
-.home-header{border-top-color:var(--warm-orange);border-bottom-color:#E3DCD0}
+:root{--orange-ink:#FCF5E2;--lotus:#592F23;--warm-orange:#FCF5E2;--red:var(--orange-ink);--blue:var(--lotus)}
+body,main[data-page="home"]>div{background:#0B0807}
+.home-header{border-top-color:var(--warm-orange);border-bottom-color:#FCF5E2}
 .home-brand,.home-header nav a[aria-current=page]{color:var(--orange-ink)}
 .home-header nav a[aria-current=page]{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px}
 #top.intro{display:block!important;min-height:clamp(22rem,64vh,42rem);margin:clamp(.9rem,3vw,2.25rem) 0;padding:clamp(2rem,8vw,7rem)!important;align-content:center;background:var(--orange-ink);color:var(--lotus)}
 #top.intro[hidden]{display:none!important}
 #top.intro::before{display:none}
 #top.intro>div:first-child{padding:0;max-width:44rem}
-#top .hello-heading{color:#1F1B18;font-size:clamp(2.4rem,7vw,5.7rem)}
-#top .hello-intro{color:#1F1B18;max-width:32em}
+#top .hello-heading{color:#FCF5E2;font-size:clamp(2.4rem,7vw,5.7rem)}
+#top .hello-intro{color:#FCF5E2;max-width:32em}
 #top .editable-content:focus{color:var(--orange-ink)}
 #work,#projects,#notes,#about{min-height:55vh;padding-top:clamp(2.25rem,7vw,5.25rem)!important;border-top:0!important}
 #work h2,#projects h2,#notes h2,#about h2{color:var(--orange-ink)}
-#contact{border-top-color:#E3DCD0!important}
+#contact{border-top-color:#FCF5E2!important}
 
 main[data-page="home"]{overscroll-behavior-x:contain}
 main[data-page="home"] section{touch-action:pan-y pinch-zoom}
 body.site-editing main[data-page="home"] section{touch-action:auto}
 .swipe-ripple{
   position:fixed;z-index:3;pointer-events:none;width:132px;height:132px;border-radius:50%;
-  border:2px solid #B4532A;outline:2px solid #EFE8DD;outline-offset:-11px;
-  background:radial-gradient(circle,transparent 48%,#EFE8DD52 100%);
+  border:2px solid #3A2E28;outline:2px solid #592F23;outline-offset:-11px;
+  background:radial-gradient(circle,transparent 48%,#592F2352 100%);
 }
-/* ---- 视觉统一：暖白 + 赭石 ---- */
-:root{--paper:#F7F4EE;--surface:#FFFDF9;--sand:#EFE8DD;--line:#E3DCD0;--ink:#1F1B18;--body:#4A433D;--muted:#6B625A;--accent:#B4532A;--accent-deep:#93411F;--accent-soft:#F3E6DA;--red:var(--accent);--brown:var(--accent);--yellow:var(--accent);--blue:var(--accent);--lotus:var(--sand);--orange-ink:var(--accent);--warm-orange:var(--accent);--sans:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+/* ---- 视觉：孟菲斯版式 · 波尔多红 / 路易威登棕 / 米汤骄 ---- */
+:root{--paper:#0B0807;--surface:#17110F;--sand:#592F23;--line:#3A2E28;--ink:#FCF5E2;--body:#E8DEC6;--muted:#B8A88E;--accent:#4A010A;--signal:#B3121F;--shadow:#592F23;--on-cream:#1A0A08;--accent-soft:#3A1E17;--red:var(--ink);--brown:var(--ink);--yellow:var(--accent);--blue:var(--accent);--lotus:var(--sand);--orange-ink:var(--ink);--warm-orange:var(--signal);--sans:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
-::selection{background:var(--accent-soft)}
-a:hover{color:var(--accent)}
-:focus-visible{outline-color:var(--accent)}
-.home-header{border-top:0;padding:1.25rem 0}
+::selection{background:var(--signal);color:var(--ink)}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+/* 页头 */
+.home-header{border-top:0;border-bottom:2px solid var(--ink)!important;padding:1.25rem 0}
 .home-brand{display:inline-flex;align-items:baseline;font-size:1.65rem;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--ink)!important}
-.brand-dot{color:var(--accent)}
-.home-header nav a{color:var(--muted);font-size:.95rem;padding:.35rem 0;transition:color .18s}
+.brand-dot{color:var(--signal)}
+.home-header>.profile-field .editable-content{font-size:1.65rem;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+.home-header nav a{color:var(--body);font-size:.95rem;padding:.35rem 0}
 .home-header nav a:hover,.home-header nav a[aria-current=page]{color:var(--ink)}
-.home-header nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.55em}
+.home-header nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:3px;text-underline-offset:.55em}
 .home-location{color:var(--muted)}
+/* 首屏 */
 #top.intro{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:center;min-height:clamp(26rem,70vh,42rem);margin:0;padding:clamp(3rem,8vw,6rem) 0!important;background:none!important;animation:none!important;color:var(--ink)}
 .hero-copy{display:flex;flex-direction:column;gap:1.4rem;min-width:0}
-.hero-eyebrow{margin:0;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;color:var(--accent)}
-#top .hello-heading{margin:0;font-size:clamp(4.5rem,13vw,9.5rem);font-weight:800;letter-spacing:-.065em;line-height:.88;color:var(--ink);overflow-wrap:anywhere}
+.hero-eyebrow{align-self:flex-start;margin:0;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;background:var(--ink);color:var(--accent);font-weight:700;padding:.4rem .8rem;border-radius:999px;transform:rotate(-3deg)}
+#top .hello-heading{position:relative;z-index:0;margin:0;font-size:clamp(6rem,16vw,13rem);font-weight:800;letter-spacing:-.065em;line-height:.88;color:var(--ink);overflow-wrap:anywhere}
+#top .hello-heading::before{content:"";position:absolute;z-index:-1;width:.62em;height:.62em;border-radius:50%;background:var(--accent);box-shadow:inset 0 0 0 2px #6B0B16;left:1.55em;top:-.12em}
 #top .hello-intro{margin:0;font-size:clamp(1.05rem,1.6vw,1.2rem);line-height:1.85;color:var(--body);max-width:30em}
-.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.4rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.6rem;border-radius:999px;font-size:.95rem;font-weight:600;transition:background-color .18s,color .18s,border-color .18s}
-.btn-primary{background:var(--accent);border:1px solid var(--accent);color:#fff!important}
-.btn-primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
-.btn-ghost{border:1px solid var(--ink);color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:var(--paper)!important}
-.hero-media{min-width:0}
-.hero-cover{aspect-ratio:16/10;border-radius:14px;background:#211D1A;color:#EDE6DA;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:1.25rem 1.4rem;font-weight:400;box-shadow:0 30px 60px -32px rgba(31,27,24,.5)}
-.hero-cover.site-visual{padding:0;display:block;background:var(--sand)}
-.reel-label{font-family:var(--mono);font-size:.75rem;letter-spacing:.22em}
-.reel-label::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);margin-right:.6rem;vertical-align:.05em}
-.reel-time{align-self:flex-end;font-family:var(--mono);font-size:clamp(1.3rem,2.8vw,2.1rem);letter-spacing:.04em;color:#fff}
 #top .editable-content:focus{color:var(--ink)}
-#work h2,#projects h2,#notes h2,#about h2,#contact h2{color:var(--ink);font-weight:700!important;letter-spacing:-.02em}
-.work-entry>div:first-child,.work-entry:nth-child(2)>div:first-child{background:var(--sand)!important}
-.work-entry h3{transition:color .18s}
-.work-entry:hover h3{color:var(--accent)}
-.live-entries a{border-left:3px solid var(--accent);background:var(--surface)}
-.live-entries a:hover{background:var(--sand)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.4rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.6rem;border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--shadow);font-size:.95rem;font-weight:700;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shadow)}
+.btn-primary{background:var(--accent);color:var(--ink)!important}
+.btn-ghost{background:var(--ink);color:var(--on-cream)!important}
+.hero-media{min-width:0}
+.hero-cover{position:relative;aspect-ratio:16/10;border:2px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--shadow);overflow:hidden;background:var(--accent) radial-gradient(rgba(252,245,226,.16) 1.4px,transparent 1.6px) 0 0/16px 16px;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:1.2rem 1.3rem;font-weight:400}
+.hero-cover.site-visual{padding:0;display:block;background:var(--surface)}
+.reel-label{font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;background:var(--ink);color:var(--on-cream);padding:.35rem .75rem;border-radius:999px}
+.reel-label::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--signal);margin-right:.55rem;vertical-align:.05em}
+.reel-time{align-self:flex-end;font-family:var(--mono);font-size:clamp(1.3rem,2.8vw,2.1rem);letter-spacing:.04em;background:var(--paper);color:var(--ink);padding:.2rem .6rem;border-radius:8px}
+/* 栏目 */
+#work h2,#projects h2,#notes h2,#about h2,#contact h2{color:var(--ink);font-weight:800!important;letter-spacing:-.02em}
+#contact h2 span{color:var(--signal)}
+.work-entry>div:first-child,.work-entry:nth-child(2)>div:first-child{background:var(--sand)!important;color:var(--body)!important;border:2px solid var(--ink)!important;border-radius:16px!important;box-shadow:6px 6px 0 var(--accent)}
+.work-entry h3{text-decoration:underline transparent 4px;text-underline-offset:.2em;transition:text-decoration-color .18s}
+.work-entry:hover h3{text-decoration-color:var(--signal)}
+.live-entries a{border:2px solid var(--ink);border-radius:12px;background:var(--surface);box-shadow:4px 4px 0 var(--shadow)}
+.live-entries a:hover{background:var(--accent)}
 .note-entry{transition:background-color .18s}
 .note-entry:hover{background:var(--surface);color:var(--ink)}
-#notes button{border-color:var(--line)!important;background:transparent!important;color:var(--ink)!important;transition:border-color .18s}
-#notes button:hover{border-color:var(--ink)!important}
-#notes button[aria-pressed=true]{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--paper)!important}
-.empty-state{margin:1.5rem 0 0;padding:3rem 1.5rem;border:1px dashed var(--line);border-radius:12px;background:var(--surface);color:var(--muted);text-align:center}
+#notes button{border:2px solid var(--ink)!important;background:transparent!important;color:var(--ink)!important}
+#notes button[aria-pressed=true]{background:var(--accent)!important}
+#about [data-site-image]:not(.site-visual){background:var(--accent)!important;border:2px solid var(--ink);color:var(--ink)!important;box-shadow:4px 4px 0 var(--shadow)}
+.empty-state{margin:1.5rem 0 0;padding:3rem 1.5rem;border:2px dashed var(--muted);border-radius:18px;background:var(--surface);color:var(--body);text-align:center}
 #manage-link{color:var(--muted)}
-.profile-actions button,.visibility-dialog button,.detail-editor button,.inline-entry-tools button,.site-edit-toggle button,.site-visual-edit,.block-save{background:var(--accent);border:1px solid var(--accent);color:#fff;border-radius:999px;padding:.4rem .9rem}
-.visibility-dialog button:not([value=yes]),.attach-entry,.site-edit-toggle button:not([aria-pressed=true]){background:var(--surface);border-color:var(--line);color:var(--ink);border-radius:999px}
-.site-edit-toggle button[aria-pressed=true]{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--paper)!important}
-.site-edit-toggle{background:rgba(247,244,238,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.visibility-dialog{border-color:var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 24px 60px -24px rgba(31,27,24,.35)}
-.visibility-dialog::backdrop{background:rgba(31,27,24,.35)}
-.detail-editor{border-color:var(--line);background:var(--surface);color:var(--ink)}
-.detail-editor input:not([type=checkbox]),.detail-editor textarea,.inline-entry-tools input[type=url]{border-color:var(--line);border-radius:8px}
-.editable-content,.site-editing [data-direct-edit]{outline-color:var(--accent)}
-.editable-content:focus{outline-color:var(--accent);background:var(--accent-soft)}
-.case-player{background:#211D1A;color:#EDE6DA;border-radius:12px}
-.case-player a{color:#F0C7AA}
-.pending a,.pending>p:first-of-type{color:var(--accent)}
+/* 详情页 */
+.pending a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:3px;text-underline-offset:.3em}
+.pending>p:first-of-type{display:inline-block;background:var(--ink);color:var(--on-cream);padding:.25rem .7rem;border-radius:999px;font-size:.85rem}
+.saved-entry img,.saved-entry video{border:2px solid var(--ink);border-radius:14px}
+.case-player{background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:18px}
+.case-player a{color:var(--ink)}
+/* 管理员编辑 */
+.profile-actions button,.visibility-dialog button,.detail-editor button,.inline-entry-tools button,.site-edit-toggle button,.site-visual-edit,.block-save{background:var(--accent);border:2px solid var(--ink);color:var(--ink);border-radius:999px;padding:.35rem .9rem;font-weight:600}
+.visibility-dialog button:not([value=yes]),.attach-entry,.site-edit-toggle button:not([aria-pressed=true]){background:var(--surface);border:2px solid var(--ink);color:var(--ink);border-radius:999px}
+.site-edit-toggle button[aria-pressed=true]{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--on-cream)!important}
+.site-edit-toggle{background:var(--paper);border-bottom:2px solid var(--ink)}
+.visibility-dialog{border:2px solid var(--ink);border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:8px 8px 0 var(--shadow)}
+.visibility-dialog::backdrop{background:rgba(0,0,0,.6)}
+.detail-editor{border:2px solid var(--ink);border-radius:14px;background:var(--surface);color:var(--ink)}
+.detail-editor summary{color:var(--ink)}
+.detail-editor input:not([type=checkbox]),.detail-editor textarea,.inline-entry-tools input[type=url]{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:10px}
+.inline-entry-tools{color:var(--ink)}
+.editable-content,.site-editing [data-direct-edit]{outline-color:var(--ink)}
+.editable-content:focus{outline:2px solid var(--ink);background:var(--accent-soft)}
+.case-status{color:var(--ink)}
 .swipe-ripple{display:none}
-[tabindex="-1"]:focus{outline:none}
-.home-header>.profile-field .editable-content{font-size:1.65rem;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+header{border-top:0!important}
+/* 响应式 */
 @media(max-width:860px){#top.intro{grid-template-columns:1fr;min-height:0}}
 @media(max-width:700px){.home-header nav{overflow-x:auto;flex-wrap:nowrap!important;justify-content:flex-start;scrollbar-width:none}.home-header nav::-webkit-scrollbar{display:none}.home-header nav a{flex:none}}
-@media(max-width:540px){#top.intro{padding:2.5rem 0 3rem!important}#top .hello-heading{font-size:clamp(4.2rem,26vw,6.5rem)!important}.hero-actions .btn{flex:1 1 100%}}
+@media(max-width:540px){#top.intro{padding:2.5rem 0 3rem!important}#top .hello-heading{font-size:clamp(5rem,30vw,7.5rem)!important}.hero-actions .btn{flex:1 1 100%}.hero-cover{box-shadow:6px 6px 0 var(--shadow)}}
 </style></head><body>
-<main data-page="home"><div style="background: #F7F4EE; color: #1F1B18; font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; min-height: 100vh;">
+<main data-page="home"><div style="background: #0B0807; color: #FCF5E2; font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; min-height: 100vh;">
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
 
 <header class="home-header">
@@ -208,44 +221,44 @@ a:hover{color:var(--accent)}
 </div>
 </section>
 
-<section id="work" hidden style="padding: 40px 0 96px; border-top: 1px solid #E3DCD0;">
+<section id="work" hidden style="padding: 40px 0 96px; border-top: 1px solid #3A2E28;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px;">
 <div>
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #B4532A;">01</div>
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #FCF5E2;">01</div>
 <h2 style="margin: 8px 0 0; font-family: inherit; font-size: 40px; font-weight: 600;">代表作</h2><div id="live-works" class="live-entries"></div>
 </div>
-<div hidden style="display: flex; gap: 20px; font-size: 13px; color: #6B625A; align-items: center;">
-<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; background: #1F1B18; border-radius: 2px; display: inline-block;"></span>我负责</span>
-<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border: 1px solid #B8AFA4; border-radius: 2px; display: inline-block; box-sizing: border-box;"></span>团队协作</span>
+<div hidden style="display: flex; gap: 20px; font-size: 13px; color: #B8A88E; align-items: center;">
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; background: #FCF5E2; border-radius: 2px; display: inline-block;"></span>我负责</span>
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border: 1px solid #3A2E28; border-radius: 2px; display: inline-block; box-sizing: border-box;"></span>团队协作</span>
 </div>
 </div>
 
-<a href="#work/advert" class="entry work-entry" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding-bottom: 48px; border-bottom: 1px solid #E3DCD0;">
-<div data-site-image style="flex: 1 1 560px; min-width: 0; aspect-ratio: 16 / 9; background: #EFE8DD; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #6B625A; font-size: 14px;">[封面帧 · 16:9]</div>
+<a href="#work/advert" class="entry work-entry" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding-bottom: 48px; border-bottom: 1px solid #3A2E28;">
+<div data-site-image style="flex: 1 1 560px; min-width: 0; aspect-ratio: 16 / 9; background: #592F23; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #B8A88E; font-size: 14px;">[封面帧 · 16:9]</div>
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #6B625A;">CLIP 01 · 00:00:30:00 · 2025</div>
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #B8A88E;">CLIP 01 · 00:00:30:00 · 2025</div>
 <h3 style="margin: 0; font-size: 28px; line-height: 1.35; font-weight: 700;">[品牌] [产品] 广告片</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #4A433D;">一句话写出这支片子里你做的关键判断，比如为什么把产品镜头提前、为什么砍掉某段口播。[待填写]</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #E8DEC6;">一句话写出这支片子里你做的关键判断，比如为什么把产品镜头提前、为什么砍掉某段口播。[待填写]</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #B8AFA4; color: #6B625A; border-radius: 3px;">策划</span>
-<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #B8AFA4; color: #6B625A; border-radius: 3px;">拍摄</span>
-<span style="padding: 4px 10px; font-size: 12px; background: #1F1B18; color: #F7F4EE; border-radius: 3px;">剪辑</span>
-<span style="padding: 4px 10px; font-size: 12px; background: #1F1B18; color: #F7F4EE; border-radius: 3px;">调色</span>
-<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #B8AFA4; color: #6B625A; border-radius: 3px;">包装</span>
+<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #3A2E28; color: #B8A88E; border-radius: 3px;">策划</span>
+<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #3A2E28; color: #B8A88E; border-radius: 3px;">拍摄</span>
+<span style="padding: 4px 10px; font-size: 12px; background: #FCF5E2; color: #0B0807; border-radius: 3px;">剪辑</span>
+<span style="padding: 4px 10px; font-size: 12px; background: #FCF5E2; color: #0B0807; border-radius: 3px;">调色</span>
+<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #3A2E28; color: #B8A88E; border-radius: 3px;">包装</span>
 </div>
-<span style="font-size: 14px; color: #B4532A;">看完整案例 →</span>
+<span style="font-size: 14px; color: #FCF5E2;">看完整案例 →</span>
 </div>
 </a>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; padding-top: 48px;">
 <a href="#work/shorts" class="entry work-entry" style="display: flex; flex-direction: column; gap: 14px;">
-<div data-site-image style="aspect-ratio: 16 / 9; background: #EFE8DD; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #6B625A; font-size: 14px;">[封面帧]</div>
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #6B625A;">CLIP 02 · 00:00:15:00 · 2025</div>
+<div data-site-image style="aspect-ratio: 16 / 9; background: #592F23; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #B8A88E; font-size: 14px;">[封面帧]</div>
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #B8A88E;">CLIP 02 · 00:00:15:00 · 2025</div>
 <h3 style="margin: 0; font-size: 20px; font-weight: 700;">[品牌] 信息流短视频系列</h3>
 <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-<span style="padding: 4px 10px; font-size: 12px; background: #1F1B18; color: #F7F4EE; border-radius: 3px;">剪辑</span>
-<span style="padding: 4px 10px; font-size: 12px; background: #1F1B18; color: #F7F4EE; border-radius: 3px;">包装</span>
-<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #B8AFA4; color: #6B625A; border-radius: 3px;">拍摄</span>
+<span style="padding: 4px 10px; font-size: 12px; background: #FCF5E2; color: #0B0807; border-radius: 3px;">剪辑</span>
+<span style="padding: 4px 10px; font-size: 12px; background: #FCF5E2; color: #0B0807; border-radius: 3px;">包装</span>
+<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #3A2E28; color: #B8A88E; border-radius: 3px;">拍摄</span>
 </div>
 </a>
 
@@ -256,67 +269,67 @@ a:hover{color:var(--accent)}
 <section id="projects" hidden class="projects">
 <h2>项目</h2>
 <a href="#work/rethink" class="entry work-entry" style="display: flex; flex-direction: column; gap: 14px;">
-<div data-site-image style="aspect-ratio: 16 / 9; background: #EFE8DD; border: 1px dashed #B4532A; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #6B625A; font-size: 14px;">[分镜稿 · 脚本]</div>
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #6B625A;">DRAFT 01 · 策划练习 · 2026</div>
+<div data-site-image style="aspect-ratio: 16 / 9; background: #592F23; border: 1px dashed #3A2E28; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #B8A88E; font-size: 14px;">[分镜稿 · 脚本]</div>
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #B8A88E;">DRAFT 01 · 策划练习 · 2026</div>
 <h3 style="margin: 0; font-size: 20px; font-weight: 700;">如果让我重新策划这支广告</h3>
 <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-<span style="padding: 4px 10px; font-size: 12px; background: #1F1B18; color: #F7F4EE; border-radius: 3px;">策划</span>
-<span style="padding: 4px 10px; font-size: 12px; background: #1F1B18; color: #F7F4EE; border-radius: 3px;">脚本</span>
+<span style="padding: 4px 10px; font-size: 12px; background: #FCF5E2; color: #0B0807; border-radius: 3px;">策划</span>
+<span style="padding: 4px 10px; font-size: 12px; background: #FCF5E2; color: #0B0807; border-radius: 3px;">脚本</span>
 </div>
 </a>
 <p class="empty-state" hidden>项目正在整理中，很快上线。</p>
 </section>
 
-<section id="notes" hidden style="padding: 40px 0 96px; border-top: 1px solid #E3DCD0;">
+<section id="notes" hidden style="padding: 40px 0 96px; border-top: 1px solid #3A2E28;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px;">
 <div>
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #B4532A;">02</div>
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #FCF5E2;">02</div>
 <h2 style="margin: 8px 0 0; font-family: inherit; font-size: 40px; font-weight: 600;">文章</h2><div id="live-notes" class="live-entries"></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #1F1B18; background: #1F1B18; color: #F7F4EE; font: inherit; font-size: 14px;">全部</button>
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #E3DCD0; background: transparent; color: #1F1B18; font: inherit; font-size: 14px;">广告观察</button>
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #E3DCD0; background: transparent; color: #1F1B18; font: inherit; font-size: 14px;">策划练习</button>
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #E3DCD0; background: transparent; color: #1F1B18; font: inherit; font-size: 14px;">剪辑台日记</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #3A2E28; background: #FCF5E2; color: #0B0807; font: inherit; font-size: 14px;">全部</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #3A2E28; background: transparent; color: #FCF5E2; font: inherit; font-size: 14px;">广告观察</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #3A2E28; background: transparent; color: #FCF5E2; font: inherit; font-size: 14px;">策划练习</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #3A2E28; background: transparent; color: #FCF5E2; font: inherit; font-size: 14px;">剪辑台日记</button>
 </div>
 </div>
 <div style="display: flex; flex-direction: column;">
-<a href="#notes/opening" class="entry note-entry" data-category="广告观察" style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #E3DCD0;">
-<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #6B625A; width: 96px;">2026.11.20</span>
-<span style="font-size: 13px; color: #6B625A; width: 80px;">广告观察</span>
+<a href="#notes/opening" class="entry note-entry" data-category="广告观察" style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #3A2E28;">
+<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #B8A88E; width: 96px;">2026.11.20</span>
+<span style="font-size: 13px; color: #B8A88E; width: 80px;">广告观察</span>
 <span style="flex: 1 1 360px; font-size: 20px; font-weight: 500;">[示例] 这支广告前三秒为什么不给产品</span>
-<span style="color: #B4532A;">→</span>
+<span style="color: #FCF5E2;">→</span>
 </a>
-<a href="#notes/coffee" class="entry note-entry" data-category="策划练习" style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #E3DCD0;">
-<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #6B625A; width: 96px;">2026.11.08</span>
-<span style="font-size: 13px; color: #6B625A; width: 80px;">策划练习</span>
+<a href="#notes/coffee" class="entry note-entry" data-category="策划练习" style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #3A2E28;">
+<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #B8A88E; width: 96px;">2026.11.08</span>
+<span style="font-size: 13px; color: #B8A88E; width: 80px;">策划练习</span>
 <span style="flex: 1 1 360px; font-size: 20px; font-weight: 500;">[示例] 给一家社区咖啡店写三版 15 秒脚本</span>
-<span style="color: #B4532A;">→</span>
+<span style="color: #FCF5E2;">→</span>
 </a>
-<a href="#notes/editing" class="entry note-entry" data-category="剪辑台日记" style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #E3DCD0;">
-<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #6B625A; width: 96px;">2026.10.26</span>
-<span style="font-size: 13px; color: #6B625A; width: 80px;">剪辑台日记</span>
+<a href="#notes/editing" class="entry note-entry" data-category="剪辑台日记" style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #3A2E28;">
+<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #B8A88E; width: 96px;">2026.10.26</span>
+<span style="font-size: 13px; color: #B8A88E; width: 80px;">剪辑台日记</span>
 <span style="flex: 1 1 360px; font-size: 20px; font-weight: 500;">[示例] 甲方说“再燃一点”，我改了哪几刀</span>
-<span style="color: #B4532A;">→</span>
+<span style="color: #FCF5E2;">→</span>
 </a>
 </div>
 <p class="empty-state" hidden>文章正在整理中，很快上线。</p>
 </section>
 
-<section id="about" hidden style="display: flex; flex-wrap: wrap; gap: 56px; padding: 40px 0 96px; border-top: 1px solid #E3DCD0;">
+<section id="about" hidden style="display: flex; flex-wrap: wrap; gap: 56px; padding: 40px 0 96px; border-top: 1px solid #3A2E28;">
 <div style="flex: 1 1 280px; min-width: 0;">
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #B4532A;">03</div>
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #FCF5E2;">03</div>
 <h2 style="margin: 8px 0 28px; font-family: inherit; font-size: 40px; font-weight: 600;">关于我</h2>
-<div data-site-image style="width: 120px; height: 120px; border-radius: 50%; background: #EFE8DD; display: flex; align-items: center; justify-content: center; color: #B4532A; font-size: 28px; font-weight: 800; letter-spacing: -.04em;">wxw</div>
+<div data-site-image style="width: 120px; height: 120px; border-radius: 50%; background: #592F23; display: flex; align-items: center; justify-content: center; color: #FCF5E2; font-size: 28px; font-weight: 800; letter-spacing: -.04em;">wxw</div>
 </div>
 <div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px;">
-<p style="margin: 0; font-size: 18px; line-height: 1.9; color: #4A433D;" data-profile="bio">我做广告视频剪辑，正在探索从后期走向内容策划。</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.9; color: #E8DEC6;" data-profile="bio">我做广告视频剪辑，正在探索从后期走向内容策划。</p>
 <div data-profile="experience" hidden></div>
 </div>
 </section>
 
-<section id="contact" hidden style="padding: 80px 0; border-top: 1px solid #1F1B18; display: flex; flex-direction: column; gap: 28px;">
-<h2 style="margin: 0; font-family: inherit; font-size: clamp(36px, 5vw, 64px); font-weight: 900; line-height: 1.2;">关于作品、合作或创意，<br>欢迎联系我<span style="color: #B4532A;">。</span></h2>
+<section id="contact" hidden style="padding: 80px 0; border-top: 1px solid #3A2E28; display: flex; flex-direction: column; gap: 28px;">
+<h2 style="margin: 0; font-family: inherit; font-size: clamp(36px, 5vw, 64px); font-weight: 900; line-height: 1.2;">关于作品、合作或创意，<br>欢迎联系我<span style="color: #FCF5E2;">。</span></h2>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: 16px;">
 <a data-profile="email" hidden></a>
 <span data-profile="wechat" hidden></span>
@@ -325,30 +338,30 @@ a:hover{color:var(--accent)}
 </div>
 </section>
 
-<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 24px 0 40px; font-size: 13px; color: #6B625A; border-top: 1px solid #E3DCD0;">
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 24px 0 40px; font-size: 13px; color: #B8A88E; border-top: 1px solid #3A2E28;">
 <span>© 2026 wxw · 本站内容由我亲自挑选发布</span>
 <a id="manage-link" href="/admin" hidden>管理员登录</a>
 </footer>
 
 </div>
 </div></main>
-<main data-page="work/advert" data-title="[品牌] [产品] 广告片" hidden><div style="background: #F7F4EE; color: #1F1B18; font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+<main data-page="work/advert" data-title="[品牌] [产品] 广告片" hidden><div style="background: #0B0807; color: #FCF5E2; font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;">
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
 
-<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; border-bottom: 1px solid #E3DCD0;">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; border-bottom: 1px solid #3A2E28;">
 <a href="#work" style="font-size: 15px;">← 全部作品</a>
-<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #6B625A;">CLIP 01 / 03</span>
+<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #B8A88E;">CLIP 01 / 03</span>
 </header>
 
 <section style="padding: 64px 0 40px; display: flex; flex-direction: column; gap: 24px;">
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #B4532A;">CLIP 01 · 广告视频</div>
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #FCF5E2;">CLIP 01 · 广告视频</div>
 <h1 style="margin: 0; font-family: inherit; font-weight: 900; font-size: clamp(36px, 5vw, 64px); line-height: 1.2;">[品牌] [产品] 广告片</h1>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border-top: 1px solid #E3DCD0; border-bottom: 1px solid #E3DCD0;">
-<div style="padding: 18px 0;"><div style="font-size: 12px; color: #6B625A;">品牌</div><div data-case="brand" style="font-size: 16px; margin-top: 6px;">[品牌名]</div></div>
-<div style="padding: 18px 0;"><div style="font-size: 12px; color: #6B625A;">时长</div><div data-case="duration" style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 16px; margin-top: 6px;">00:00:30:00</div></div>
-<div style="padding: 18px 0;"><div style="font-size: 12px; color: #6B625A;">投放</div><div data-case="placement" style="font-size: 16px; margin-top: 6px;">[抖音 / 电梯屏]</div></div>
-<div style="padding: 18px 0;"><div style="font-size: 12px; color: #6B625A;">年份</div><div data-case="year" style="font-size: 16px; margin-top: 6px;">2025</div></div>
-<div style="padding: 18px 0;"><div style="font-size: 12px; color: #6B625A;">团队</div><div data-case="team" style="font-size: 16px; margin-top: 6px;">[X] 人</div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border-top: 1px solid #3A2E28; border-bottom: 1px solid #3A2E28;">
+<div style="padding: 18px 0;"><div style="font-size: 12px; color: #B8A88E;">品牌</div><div data-case="brand" style="font-size: 16px; margin-top: 6px;">[品牌名]</div></div>
+<div style="padding: 18px 0;"><div style="font-size: 12px; color: #B8A88E;">时长</div><div data-case="duration" style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 16px; margin-top: 6px;">00:00:30:00</div></div>
+<div style="padding: 18px 0;"><div style="font-size: 12px; color: #B8A88E;">投放</div><div data-case="placement" style="font-size: 16px; margin-top: 6px;">[抖音 / 电梯屏]</div></div>
+<div style="padding: 18px 0;"><div style="font-size: 12px; color: #B8A88E;">年份</div><div data-case="year" style="font-size: 16px; margin-top: 6px;">2025</div></div>
+<div style="padding: 18px 0;"><div style="font-size: 12px; color: #B8A88E;">团队</div><div data-case="team" style="font-size: 16px; margin-top: 6px;">[X] 人</div></div>
 </div>
 </section>
 
@@ -356,129 +369,129 @@ a:hover{color:var(--accent)}
 <div data-case-player class="case-player">视频待添加</div>
 </section>
 
-<section style="display: flex; flex-wrap: wrap; gap: 48px; padding: 48px 0 72px; border-top: 1px solid #E3DCD0;">
+<section style="display: flex; flex-wrap: wrap; gap: 48px; padding: 48px 0 72px; border-top: 1px solid #3A2E28;">
 <div style="flex: 1 1 260px;">
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #B4532A;">A</div>
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #FCF5E2;">A</div>
 <h2 style="margin: 8px 0 0; font-family: inherit; font-size: 32px; font-weight: 600;">我负责的部分</h2>
-<p style="margin: 16px 0 0; font-size: 14px; line-height: 1.8; color: #6B625A;">实心是我做的，空心是团队其他人做的。</p>
+<p style="margin: 16px 0 0; font-size: 14px; line-height: 1.8; color: #B8A88E;">实心是我做的，空心是团队其他人做的。</p>
 </div>
 <div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column;">
-<div style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #E3DCD0;"><span style="flex: 0 0 64px; padding: 4px 0; text-align: center; font-size: 13px; border: 1px solid #B8AFA4; color: #6B625A; border-radius: 3px;">策划</span><span data-case="role1" style="font-size: 15px; line-height: 1.8; color: #6B625A;">[谁负责] · 我参与了脚本讨论，提出 [具体建议]</span></div>
-<div style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #E3DCD0;"><span style="flex: 0 0 64px; padding: 4px 0; text-align: center; font-size: 13px; border: 1px solid #B8AFA4; color: #6B625A; border-radius: 3px;">拍摄</span><span data-case="role2" style="font-size: 15px; line-height: 1.8; color: #6B625A;">[谁负责]</span></div>
-<div style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #E3DCD0;"><span style="flex: 0 0 64px; padding: 4px 0; text-align: center; font-size: 13px; background: #1F1B18; color: #F7F4EE; border-radius: 3px;">剪辑</span><span data-case="role3" style="font-size: 15px; line-height: 1.8;">从 [X] 小时素材里粗剪、精剪到定版，前后出了 [X] 版。</span></div>
-<div style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #E3DCD0; border-bottom: 1px solid #E3DCD0;"><span style="flex: 0 0 64px; padding: 4px 0; text-align: center; font-size: 13px; background: #1F1B18; color: #F7F4EE; border-radius: 3px;">调色</span><span data-case="role4" style="font-size: 15px; line-height: 1.8;">[色调方向，为什么这样调]</span></div>
+<div style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #3A2E28;"><span style="flex: 0 0 64px; padding: 4px 0; text-align: center; font-size: 13px; border: 1px solid #3A2E28; color: #B8A88E; border-radius: 3px;">策划</span><span data-case="role1" style="font-size: 15px; line-height: 1.8; color: #B8A88E;">[谁负责] · 我参与了脚本讨论，提出 [具体建议]</span></div>
+<div style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #3A2E28;"><span style="flex: 0 0 64px; padding: 4px 0; text-align: center; font-size: 13px; border: 1px solid #3A2E28; color: #B8A88E; border-radius: 3px;">拍摄</span><span data-case="role2" style="font-size: 15px; line-height: 1.8; color: #B8A88E;">[谁负责]</span></div>
+<div style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #3A2E28;"><span style="flex: 0 0 64px; padding: 4px 0; text-align: center; font-size: 13px; background: #FCF5E2; color: #0B0807; border-radius: 3px;">剪辑</span><span data-case="role3" style="font-size: 15px; line-height: 1.8;">从 [X] 小时素材里粗剪、精剪到定版，前后出了 [X] 版。</span></div>
+<div style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #3A2E28; border-bottom: 1px solid #3A2E28;"><span style="flex: 0 0 64px; padding: 4px 0; text-align: center; font-size: 13px; background: #FCF5E2; color: #0B0807; border-radius: 3px;">调色</span><span data-case="role4" style="font-size: 15px; line-height: 1.8;">[色调方向，为什么这样调]</span></div>
 </div>
 </section>
 
-<section style="padding: 48px 0 72px; border-top: 1px solid #E3DCD0;">
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #B4532A;">B</div>
+<section style="padding: 48px 0 72px; border-top: 1px solid #3A2E28;">
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #FCF5E2;">B</div>
 <h2 style="margin: 8px 0 12px; font-family: inherit; font-size: 32px; font-weight: 600;">创作思路 · 剪辑决策表</h2>
-<p style="margin: 0 0 32px; font-size: 15px; line-height: 1.8; color: #6B625A; max-width: 40em;">按时间码记录关键剪辑决定，以及做这些选择的理由。</p>
+<p style="margin: 0 0 32px; font-size: 15px; line-height: 1.8; color: #B8A88E; max-width: 40em;">按时间码记录关键剪辑决定，以及做这些选择的理由。</p>
 <div style="display: flex; flex-direction: column;">
-<div style="display: grid; grid-template-columns: var(--decision-grid); gap: 24px; padding: 24px 0; border-top: 1px solid #1F1B18;">
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14px;"><div data-case="time1">00:00 → 00:03</div><div style="font-size: 12px; color: #6B625A; margin-top: 6px;">开场</div></div>
+<div style="display: grid; grid-template-columns: var(--decision-grid); gap: 24px; padding: 24px 0; border-top: 1px solid #3A2E28;">
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14px;"><div data-case="time1">00:00 → 00:03</div><div style="font-size: 12px; color: #B8A88E; margin-top: 6px;">开场</div></div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px;">
-<div data-site-image style="flex: 0 1 200px; min-width: 0; aspect-ratio: 16 / 9; background: #EFE8DD; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #6B625A;">[关键帧]</div>
-<div data-case="decision1" style="flex: 1 1 280px; font-size: 16px; line-height: 1.85;"><strong style="font-weight: 700;">[决策]</strong> 原脚本是 [A]，我改成了 [B]。<br><span style="color: #6B625A;">理由：[一句话]</span></div>
+<div data-site-image style="flex: 0 1 200px; min-width: 0; aspect-ratio: 16 / 9; background: #592F23; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #B8A88E;">[关键帧]</div>
+<div data-case="decision1" style="flex: 1 1 280px; font-size: 16px; line-height: 1.85;"><strong style="font-weight: 700;">[决策]</strong> 原脚本是 [A]，我改成了 [B]。<br><span style="color: #B8A88E;">理由：[一句话]</span></div>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: var(--decision-grid); gap: 24px; padding: 24px 0; border-top: 1px solid #E3DCD0;">
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14px;"><div data-case="time2">00:03 → 00:18</div><div style="font-size: 12px; color: #6B625A; margin-top: 6px;">卖点</div></div>
+<div style="display: grid; grid-template-columns: var(--decision-grid); gap: 24px; padding: 24px 0; border-top: 1px solid #3A2E28;">
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14px;"><div data-case="time2">00:03 → 00:18</div><div style="font-size: 12px; color: #B8A88E; margin-top: 6px;">卖点</div></div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px;">
-<div data-site-image style="flex: 0 1 200px; min-width: 0; aspect-ratio: 16 / 9; background: #EFE8DD; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #6B625A;">[关键帧]</div>
-<div data-case="decision2" style="flex: 1 1 280px; font-size: 16px; line-height: 1.85;"><strong style="font-weight: 700;">[决策]</strong> 节奏怎么卡音乐、哪几刀删掉了。<br><span style="color: #6B625A;">理由：[一句话]</span></div>
+<div data-site-image style="flex: 0 1 200px; min-width: 0; aspect-ratio: 16 / 9; background: #592F23; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #B8A88E;">[关键帧]</div>
+<div data-case="decision2" style="flex: 1 1 280px; font-size: 16px; line-height: 1.85;"><strong style="font-weight: 700;">[决策]</strong> 节奏怎么卡音乐、哪几刀删掉了。<br><span style="color: #B8A88E;">理由：[一句话]</span></div>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: var(--decision-grid); gap: 24px; padding: 24px 0; border-top: 1px solid #E3DCD0; border-bottom: 1px solid #E3DCD0;">
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14px;"><div data-case="time3">00:18 → 00:30</div><div style="font-size: 12px; color: #6B625A; margin-top: 6px;">收尾</div></div>
+<div style="display: grid; grid-template-columns: var(--decision-grid); gap: 24px; padding: 24px 0; border-top: 1px solid #3A2E28; border-bottom: 1px solid #3A2E28;">
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14px;"><div data-case="time3">00:18 → 00:30</div><div style="font-size: 12px; color: #B8A88E; margin-top: 6px;">收尾</div></div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px;">
-<div data-site-image style="flex: 0 1 200px; min-width: 0; aspect-ratio: 16 / 9; background: #EFE8DD; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #6B625A;">[关键帧]</div>
-<div data-case="decision3" style="flex: 1 1 280px; font-size: 16px; line-height: 1.85;"><strong style="font-weight: 700;">[决策]</strong> 结尾停留多久、口号怎么出。<br><span style="color: #6B625A;">理由：[一句话]</span></div>
+<div data-site-image style="flex: 0 1 200px; min-width: 0; aspect-ratio: 16 / 9; background: #592F23; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #B8A88E;">[关键帧]</div>
+<div data-case="decision3" style="flex: 1 1 280px; font-size: 16px; line-height: 1.85;"><strong style="font-weight: 700;">[决策]</strong> 结尾停留多久、口号怎么出。<br><span style="color: #B8A88E;">理由：[一句话]</span></div>
 </div>
 </div>
 </div>
 </section>
 
-<section style="padding: 48px 0 72px; border-top: 1px solid #E3DCD0;">
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #B4532A;">C</div>
+<section style="padding: 48px 0 72px; border-top: 1px solid #3A2E28;">
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #FCF5E2;">C</div>
 <h2 style="margin: 8px 0 32px; font-family: inherit; font-size: 32px; font-weight: 600;">脚本与素材</h2>
-<div style="overflow-x: auto; border: 1px solid #E3DCD0; border-radius: 4px; background: #FFFFFF;">
+<div style="overflow-x: auto; border: 1px solid #3A2E28; border-radius: 4px; background: #17110F;">
 <table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; line-height: 1.7;">
-<thead><tr style="background: #F3E6DA; text-align: left;"><th style="padding: 12px 16px; width: 64px; font-weight: 500;">镜号</th><th style="padding: 12px 16px; font-weight: 500;">画面</th><th style="padding: 12px 16px; font-weight: 500;">台词 / 字幕</th><th style="padding: 12px 16px; width: 80px; font-weight: 500;">时长</th></tr></thead>
-<tbody><tr style="border-top: 1px solid #E3DCD0;"><td data-case="script11" style="padding: 12px 16px; font-family: ui-monospace, 'SF Mono', Menlo, monospace;">01</td><td data-case="script12" style="padding: 12px 16px;">[画面描述]</td><td data-case="script13" style="padding: 12px 16px;">[台词]</td><td data-case="script14" style="padding: 12px 16px; font-family: ui-monospace, 'SF Mono', Menlo, monospace;">3s</td></tr><tr style="border-top: 1px solid #E3DCD0;"><td data-case="script21" style="padding: 12px 16px; font-family: ui-monospace, 'SF Mono', Menlo, monospace;">02</td><td data-case="script22" style="padding: 12px 16px;">[画面描述]</td><td data-case="script23" style="padding: 12px 16px;">[台词]</td><td data-case="script24" style="padding: 12px 16px; font-family: ui-monospace, 'SF Mono', Menlo, monospace;">5s</td></tr><tr style="border-top: 1px solid #E3DCD0;"><td data-case="script31" style="padding: 12px 16px; font-family: ui-monospace, 'SF Mono', Menlo, monospace;">03</td><td data-case="script32" style="padding: 12px 16px;">[画面描述]</td><td data-case="script33" style="padding: 12px 16px;">[台词]</td><td data-case="script34" style="padding: 12px 16px; font-family: ui-monospace, 'SF Mono', Menlo, monospace;">4s</td></tr></tbody>
+<thead><tr style="background: #4A010A; text-align: left;"><th style="padding: 12px 16px; width: 64px; font-weight: 500;">镜号</th><th style="padding: 12px 16px; font-weight: 500;">画面</th><th style="padding: 12px 16px; font-weight: 500;">台词 / 字幕</th><th style="padding: 12px 16px; width: 80px; font-weight: 500;">时长</th></tr></thead>
+<tbody><tr style="border-top: 1px solid #3A2E28;"><td data-case="script11" style="padding: 12px 16px; font-family: ui-monospace, 'SF Mono', Menlo, monospace;">01</td><td data-case="script12" style="padding: 12px 16px;">[画面描述]</td><td data-case="script13" style="padding: 12px 16px;">[台词]</td><td data-case="script14" style="padding: 12px 16px; font-family: ui-monospace, 'SF Mono', Menlo, monospace;">3s</td></tr><tr style="border-top: 1px solid #3A2E28;"><td data-case="script21" style="padding: 12px 16px; font-family: ui-monospace, 'SF Mono', Menlo, monospace;">02</td><td data-case="script22" style="padding: 12px 16px;">[画面描述]</td><td data-case="script23" style="padding: 12px 16px;">[台词]</td><td data-case="script24" style="padding: 12px 16px; font-family: ui-monospace, 'SF Mono', Menlo, monospace;">5s</td></tr><tr style="border-top: 1px solid #3A2E28;"><td data-case="script31" style="padding: 12px 16px; font-family: ui-monospace, 'SF Mono', Menlo, monospace;">03</td><td data-case="script32" style="padding: 12px 16px;">[画面描述]</td><td data-case="script33" style="padding: 12px 16px;">[台词]</td><td data-case="script34" style="padding: 12px 16px; font-family: ui-monospace, 'SF Mono', Menlo, monospace;">4s</td></tr></tbody>
 </table>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; margin-top: 24px;">
-<div data-site-image style="aspect-ratio: 4 / 3; background: #EFE8DD; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #6B625A;">[现场照片]</div>
-<div data-site-image style="aspect-ratio: 4 / 3; background: #EFE8DD; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #6B625A;">[剪辑时间线截图]</div>
-<div data-site-image style="aspect-ratio: 4 / 3; background: #EFE8DD; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #6B625A;">[调色前后对比]</div>
+<div data-site-image style="aspect-ratio: 4 / 3; background: #592F23; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #B8A88E;">[现场照片]</div>
+<div data-site-image style="aspect-ratio: 4 / 3; background: #592F23; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #B8A88E;">[剪辑时间线截图]</div>
+<div data-site-image style="aspect-ratio: 4 / 3; background: #592F23; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #B8A88E;">[调色前后对比]</div>
 </div>
 </section>
 
-<section style="display: flex; flex-wrap: wrap; gap: 48px; padding: 48px 0 72px; border-top: 1px solid #E3DCD0;">
+<section style="display: flex; flex-wrap: wrap; gap: 48px; padding: 48px 0 72px; border-top: 1px solid #3A2E28;">
 <div style="flex: 1 1 260px;">
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #B4532A;">D</div>
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #FCF5E2;">D</div>
 <h2 style="margin: 8px 0 0; font-family: inherit; font-size: 32px; font-weight: 600;">如果重做一次</h2>
 </div>
-<p data-case="review" style="flex: 2 1 520px; margin: 0; font-size: 18px; line-height: 1.9; color: #4A433D;">[站在策划的角度回看：如果从脚本阶段就由你来定，你会怎么改？这一段最能体现你想转方向的理由。]</p>
+<p data-case="review" style="flex: 2 1 520px; margin: 0; font-size: 18px; line-height: 1.9; color: #E8DEC6;">[站在策划的角度回看：如果从脚本阶段就由你来定，你会怎么改？这一段最能体现你想转方向的理由。]</p>
 </section>
 
-<a href="#work/shorts" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 40px 0 64px; border-top: 1px solid #1F1B18;">
-<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #6B625A;">NEXT · CLIP 02</span>
+<a href="#work/shorts" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 40px 0 64px; border-top: 1px solid #3A2E28;">
+<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #B8A88E;">NEXT · CLIP 02</span>
 <span style="font-family: inherit; font-size: 28px; font-weight: 600;">[品牌] 信息流短视频系列 →</span>
 </a>
 
 </div>
 </div></main>
-<main data-page="notes/opening" data-title="[示例] 这支广告前三秒为什么不给产品" hidden><div style="max-width: 720px; min-height: 100vh; margin: auto; box-sizing: border-box; background: #F7F4EE; color: #1F1B18; font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; display: flex; flex-direction: column;">
+<main data-page="notes/opening" data-title="[示例] 这支广告前三秒为什么不给产品" hidden><div style="max-width: 720px; min-height: 100vh; margin: auto; box-sizing: border-box; background: #0B0807; color: #FCF5E2; font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; display: flex; flex-direction: column;">
 
-<header style="display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; border-bottom: 1px solid #E3DCD0;">
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; border-bottom: 1px solid #3A2E28;">
 <a href="#notes" style="display: flex; align-items: center; min-height: 44px; font-size: 15px;">← 笔记</a>
-<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #6B625A;">NOTE 014</span>
+<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #B8A88E;">NOTE 014</span>
 </header>
 
 <article style="padding: 28px 16px 40px; display: flex; flex-direction: column; gap: 22px;">
-<div style="display: flex; gap: 10px; align-items: center; font-size: 12px; color: #6B625A;">
-<span style="padding: 3px 9px; border: 1px solid #B8AFA4; border-radius: 3px;">广告观察</span>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 12px; color: #B8A88E;">
+<span style="padding: 3px 9px; border: 1px solid #3A2E28; border-radius: 3px;">广告观察</span>
 <span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace;">2026.11.20 · 4 分钟</span>
 </div>
 <h1 style="margin: 0; font-family: inherit; font-weight: 900; font-size: 30px; line-height: 1.35;">[示例] 这支广告前三秒为什么不给产品</h1>
-<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #4A433D;">[开头一段：你看到了什么，为什么停下来想。专栏可以很短，写清一个观察就够。]</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #E8DEC6;">[开头一段：你看到了什么，为什么停下来想。专栏可以很短，写清一个观察就够。]</p>
 
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px;">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;">
-<div style="aspect-ratio: 9 / 16; background: #EFE8DD; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 10px; color: #6B625A;">00:01</div>
-<div style="aspect-ratio: 9 / 16; background: #EFE8DD; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 10px; color: #6B625A;">00:02</div>
-<div style="aspect-ratio: 9 / 16; background: #EFE8DD; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 10px; color: #6B625A;">00:03</div>
+<div style="aspect-ratio: 9 / 16; background: #592F23; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 10px; color: #B8A88E;">00:01</div>
+<div style="aspect-ratio: 9 / 16; background: #592F23; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 10px; color: #B8A88E;">00:02</div>
+<div style="aspect-ratio: 9 / 16; background: #592F23; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 10px; color: #B8A88E;">00:03</div>
 </div>
-<figcaption style="font-size: 12px; color: #6B625A;">[逐帧截图 · 标出你注意到的地方]</figcaption>
+<figcaption style="font-size: 12px; color: #B8A88E;">[逐帧截图 · 标出你注意到的地方]</figcaption>
 </figure>
 
-<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #4A433D;">[第二段：你的分析。从剪辑角度看节奏、从策划角度看意图。]</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #E8DEC6;">[第二段：你的分析。从剪辑角度看节奏、从策划角度看意图。]</p>
 
 <blockquote style="margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 6px;">
-<span style="font-family: inherit; font-size: 48px; line-height: 0.6; color: #B4532A;" aria-hidden="true">“</span>
+<span style="font-family: inherit; font-size: 48px; line-height: 0.6; color: #FCF5E2;" aria-hidden="true">“</span>
 <p style="margin: 0; font-family: inherit; font-size: 22px; font-weight: 600; line-height: 1.6;">[一句你自己的判断，最想让读者记住的那句。]</p>
 </blockquote>
 
-<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #4A433D;">[第三段：如果是我来做，会怎么改。这里能自然地接到你的策划能力。]</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #E8DEC6;">[第三段：如果是我来做，会怎么改。这里能自然地接到你的策划能力。]</p>
 
-<div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #F3E6DA; border-radius: 6px;">
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #6B625A;">我的改法 · 15 秒</div>
-<div style="font-size: 15px; line-height: 1.8;"><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #6B625A; margin-right: 8px;">0–3s</span>[画面]</div>
-<div style="font-size: 15px; line-height: 1.8;"><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #6B625A; margin-right: 8px;">3–10s</span>[画面]</div>
-<div style="font-size: 15px; line-height: 1.8;"><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #6B625A; margin-right: 8px;">10–15s</span>[画面]</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #4A010A; border-radius: 6px;">
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #B8A88E;">我的改法 · 15 秒</div>
+<div style="font-size: 15px; line-height: 1.8;"><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #B8A88E; margin-right: 8px;">0–3s</span>[画面]</div>
+<div style="font-size: 15px; line-height: 1.8;"><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #B8A88E; margin-right: 8px;">3–10s</span>[画面]</div>
+<div style="font-size: 15px; line-height: 1.8;"><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #B8A88E; margin-right: 8px;">10–15s</span>[画面]</div>
 </div>
 </article>
 
-<a href="#notes/coffee" style="margin: 0 16px; padding: 24px 0; border-top: 1px solid #1F1B18; display: flex; flex-direction: column; gap: 6px;">
-<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #6B625A;">下一篇 · 策划练习</span>
+<a href="#notes/coffee" style="margin: 0 16px; padding: 24px 0; border-top: 1px solid #3A2E28; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #B8A88E;">下一篇 · 策划练习</span>
 <span style="font-size: 18px; font-weight: 500; line-height: 1.5;">[示例] 给一家社区咖啡店写三版 15 秒脚本 →</span>
 </a>
 
-<a href="#work/advert" style="margin: 8px 16px 0; display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid #1F1B18; border-radius: 999px; font-size: 15px;">去看我的代表作</a>
+<a href="#work/advert" style="margin: 8px 16px 0; display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid #3A2E28; border-radius: 999px; font-size: 15px;">去看我的代表作</a>
 
-<footer style="margin-top: auto; padding: 20px 16px 32px; display: flex; justify-content: space-between; font-size: 12px; color: #6B625A; border-top: 1px solid #E3DCD0;">
+<footer style="margin-top: auto; padding: 20px 16px 32px; display: flex; justify-content: space-between; font-size: 12px; color: #B8A88E; border-top: 1px solid #3A2E28;">
 <span>© 2026 wxw</span><span>RSS</span>
 </footer>
 </div></main>
