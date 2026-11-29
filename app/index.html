@@ -7,19 +7,19 @@
 <style>
 :root {
   color-scheme: light;
-  --ink: #FCF5E2;
-  --body: #FCF5E2;
-  --muted: #CFB8AC;
-  --red: #FCF5E2;
-  --accent: #FCF5E2;
-  --signal: #FCF5E2;
-  --shadow: #592F23;
-  --on-cream: #4A010A;
-  --accent-soft: #592F23;
-  --paper: #4A010A;
-  --surface: #592F23;
-  --tint: #592F23;
-  --line: #885656;
+  --ink: #151314;
+  --body: #2B2826;
+  --muted: #5E5A58;
+  --red: #151314;
+  --accent: #7A0C1B;
+  --signal: #F2B8B0;
+  --shadow: #151314;
+  --on-cream: #FFFFFF;
+  --accent-soft: #F8DCD7;
+  --paper: #F5F4F1;
+  --surface: #FFFFFF;
+  --tint: #EDEBE8;
+  --line: #151314;
   font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   -webkit-font-smoothing: antialiased;
   color: var(--ink);
@@ -162,14 +162,14 @@ textarea { min-height: 6rem; }
 .direct-work-edit:focus{background:var(--accent-soft)}
 .direct-work-edit:empty::before{content:attr(data-edit-placeholder);color:var(--muted)}
 dialog{border:2px solid var(--ink);border-radius:18px;background:var(--surface);color:var(--ink);padding:1.25rem;max-width:calc(100vw - 2rem);box-shadow:8px 8px 0 var(--shadow)}
-dialog::backdrop{background:rgba(74,1,10,.7)}
+dialog::backdrop{background:rgba(21,19,20,.4)}
 dialog form{display:flex;gap:.5rem;flex-wrap:wrap}
 dialog button{background:var(--surface);border:2px solid var(--ink);border-radius:999px;padding:.45rem .9rem;font:inherit;color:var(--ink)}
 dialog button[value=yes]{background:var(--accent);color:var(--on-cream)}
 
 /* 孟菲斯撞色补充 */
-header { border-bottom: 0; background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); }
-footer { border-top: 0; background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); }
+header { border-bottom: 2px solid var(--ink); }
+footer { border-top: 2px solid var(--ink); }
 .gallery-cover { background: var(--accent); color: var(--on-cream); }
 .gallery-cover .intro-copy, .gallery-cover .sub, .gallery-cover .tag { color: var(--on-cream); }
 .gallery-cover h1, .gallery-cover h2 { color: var(--on-cream); }
