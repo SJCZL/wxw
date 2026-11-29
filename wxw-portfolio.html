@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>wxw 作品集</title><style>
+:root{color-scheme:light;--paper:#f4faf8;--yellow:#A1E6DD;--blue:#A1E6DD;--brown:#9e3b15;--ink:#192d2b;--red:#9e3b15;--decision-grid:150px minmax(0,1fr)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,"PingFang SC",sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+[hidden]{display:none!important}
+header{border-top:4px solid var(--brown)}
+.intro{position:relative;isolation:isolate}
+.intro::before{content:"";z-index:-1;position:absolute;inset:1rem -12px;background:radial-gradient(ellipse at 12% 35%,#e1f5f1,transparent 60%),radial-gradient(ellipse at 96% 78%,#A1E6DD,transparent 57%);pointer-events:none}
+.intro>div:first-child{padding-left:clamp(0rem,2vw,1.25rem)}
+a.primary,button[aria-pressed=true]{background:var(--yellow)!important;border-color:var(--brown)!important;color:#203a36!important}
+a.primary:hover{background:#f7a183!important}
+.entry{transition:color .18s,background-color .18s}
+.work-entry>div:first-child{background:linear-gradient(145deg,#A1E6DD,#cdeee9 63%,#e9f8f5)!important}
+.work-entry:nth-child(2)>div:first-child{background:linear-gradient(145deg,#A1E6DD,#fff0e9)!important}
+.work-entry:hover h3,.live-entries{display:grid;gap:.5rem;margin-top:1rem}.live-entries:empty{display:none}.live-entries a{padding:.85rem 1rem;border-left:4px solid var(--blue);background:#e7f7f4}.live-entries a:hover{background:#d8f2ee}[data-profile]{white-space:pre-line;overflow-wrap:anywhere}
+.note-entry:hover{color:var(--red)}
+.note-entry:hover{background:#e1f5f1}
+button{cursor:pointer}
+button:disabled{cursor:default}
+.pending{max-width:720px;margin:auto;padding:2rem 1.25rem;min-height:70vh}
+.pending h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.2}
+.pending a,.pending>p:first-of-type{color:var(--red)}
+@media(max-width:540px){:root{--decision-grid:1fr}.intro{gap:2rem!important;padding:3rem 0!important}.intro h1{font-size:clamp(2.45rem,12vw,3rem)!important}header nav{gap:14px!important}.note-entry{gap:5px 12px!important}}
+@media(prefers-reduced-motion:reduce){.entry{transition:none}}
+.profile-field{display:inline-grid;align-items:start;gap:.4rem;max-width:100%;min-width:0}
+.profile-field.block{display:grid}
+.profile-field .profile-actions{display:none;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.85rem}
+.profile-field:focus-within .profile-actions,.profile-field[data-dirty] .profile-actions{display:flex}
+.profile-actions button,.visibility-dialog button{background:#A1E6DD;border:1px solid #9e3b15;border-radius:.35rem;padding:.35rem .7rem;font:inherit;cursor:pointer}
+.visibility-dialog{max-width:min(25rem,calc(100vw - 2rem));border:1px solid #9e3b15;border-radius:.65rem;padding:1.25rem;background:#f4faf8;color:#203a36}
+.visibility-dialog::backdrop{background:#291e1759}
+.visibility-dialog form{display:flex;gap:.5rem;flex-wrap:wrap}
+.visibility-dialog button:not([value=yes]){background:#e1f5f1}
+.detail-editor{max-width:720px;margin:1rem auto;border:1px solid #c7e1dc;border-radius:.6rem;background:#e7f7f4;color:#203a36}
+.detail-editor summary{padding:.85rem 1rem;cursor:pointer;font-weight:650;color:#9e3b15}
+.detail-editor form{display:grid;gap:.9rem;padding:0 1rem 1rem}
+.detail-editor label{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.detail-editor input:not([type=checkbox]),.detail-editor textarea{width:100%;border:1px solid #9e3b15;border-radius:.3rem;padding:.6rem;background:white;font:inherit}
+.detail-editor button{justify-self:start;border:1px solid #9e3b15;border-radius:.35rem;background:#A1E6DD;padding:.55rem 1rem;font:inherit}
+.detail-editor [role=status]:empty{display:none}
+.entry-body{white-space:pre-wrap;overflow-wrap:anywhere;margin-block:1.25rem}
+.saved-entry img,.saved-entry video{display:block;width:auto;max-width:100%;max-height:75vh;margin:1rem auto}
+@media(max-width:760px){.detail-editor{margin-inline:1rem}}
+.editable-content{cursor:text;outline:1px dashed #9e3b15;outline-offset:5px;border-radius:2px}
+.editable-content:focus{outline:2px solid #31736a;background:#e9f8f5}
+.editable-content:empty::before{content:attr(data-placeholder);color:#3c5753}
+.entry-body.editable-content{min-height:4rem;padding:.45rem}
+.inline-entry-tools{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;margin-block:1rem;color:#9e3b15;font-size:.95rem}
+.inline-entry-tools button,.attach-entry{padding:.45rem .75rem;border:1px solid #9e3b15;border-radius:.35rem;background:#A1E6DD;color:#203a36;font:inherit;cursor:pointer}
+.attach-entry{position:relative;background:#e1f5f1}
+.attach-entry input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.attach-entry:focus-within{outline:2px solid #31736a;outline-offset:3px}
+.inline-entry-tools label{display:inline-flex;align-items:center;gap:.3rem}
+.inline-entry-tools [role=status]:empty{display:none}
+.inline-entry-tools .edit-status,.attachment-settings{flex-basis:100%;margin:0}
+.attachment-settings label{display:flex;margin:.35rem 0}
+.case-status{color:#9e3b15;margin:0}
+.case-player{min-height:8rem;display:grid;place-items:center;gap:.75rem;padding:1rem;border-radius:6px;background:#232323;color:#f4faf8}
+.case-player iframe,.case-player video,.case-player img,.saved-entry iframe{width:100%;max-height:75vh;border:0}
+.case-player iframe,.saved-entry iframe{aspect-ratio:16/9;display:block}
+.case-player a{color:#A1E6DD;text-decoration:underline}
+.inline-entry-tools input[type=url]{max-width:min(100%,22rem);min-width:0;padding:.45rem;border:1px solid #9e3b15;border-radius:.35rem;font:inherit}
+[data-case]{white-space:pre-wrap;overflow-wrap:anywhere}
+.site-edit-toggle{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;gap:.5rem;padding:.5rem 1rem;background:#e1f5f1}
+.site-edit-toggle button,.site-visual-edit,.block-save{border:1px solid #9e3b15;background:#A1E6DD;color:#203a36;border-radius:.3rem;padding:.3rem .55rem;font:inherit;cursor:pointer}
+.site-visual-edit,.block-save{display:none}
+.site-editing .site-visual-edit{display:inline-block;margin:.4rem}
+.site-editing [data-direct-edit]{cursor:text;outline:1px dashed #9e3b15;outline-offset:2px;white-space:pre-wrap}
+.site-editing [data-direct-edit]:empty::before{content:"点这里填写";color:#3c5753}
+.site-editing [data-direct-edit].dirty + .block-save{display:inline-block;margin-left:.4rem}
+.site-visual img,.site-visual video,.site-visual iframe{width:100%;max-height:65vh;object-fit:contain;border:0}
+.site-visual iframe{aspect-ratio:16/9}
+body:not(.site-editing) .editable-content{outline:0;cursor:inherit}
+body:not(.site-editing) .editable-content:empty::before,body:not(.site-editing) .inline-entry-tools,body:not(.site-editing) .profile-field .profile-actions{display:none}
+.home-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:1.4rem 0;border-bottom:1px solid #c7e1dc}
+.home-header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(.8rem,2.5vw,1.75rem)}
+.home-brand{font-weight:650}
+.home-location{text-align:right;color:#3c5753;font-size:.9rem}
+.hello-heading{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.15;margin:0;font-weight:800}
+.hello-intro{font-size:1.1rem;line-height:1.85;max-width:32em;margin:0}
+.hero-cover{position:relative;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;border-radius:.5rem;background:linear-gradient(135deg,#d8f2ee,#A1E6DD);color:#203a36;font-weight:650}
+.hero-cover:not(.site-visual)::after{content:"";position:absolute;inset:9%;border:1px dashed #31736a;pointer-events:none}
+.hero-cover img,.hero-cover video,.hero-cover iframe{height:100%;width:100%;object-fit:cover}
+.projects{padding:2.5rem 0 5rem;border-top:1px solid #c7e1dc}
+.projects h2{font-size:2rem;margin:0 0 1.5rem}
+.projects .work-entry{max-width:36rem}
+#manage-link{font-size:.8rem;color:#3c5753}
+@media(max-width:700px){.home-header{grid-template-columns:1fr auto;row-gap:.85rem}.home-header nav{grid-row:2;grid-column:1/-1;justify-content:flex-start}.home-location{grid-row:1;grid-column:2}}
+:root{--orange-ink:#9e3b15;--lotus:#A1E6DD;--warm-orange:#FF6F2C;--red:var(--orange-ink);--blue:var(--lotus)}
+body,main[data-page="home"]>div{background:#f4faf8}
+.home-header{border-top-color:var(--warm-orange);border-bottom-color:#c7e1dc}
+.home-brand,.home-header nav a[aria-current=page]{color:var(--orange-ink)}
+.home-header nav a[aria-current=page]{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px}
+#top.intro{display:block!important;min-height:clamp(22rem,64vh,42rem);margin:clamp(.9rem,3vw,2.25rem) 0;padding:clamp(2rem,8vw,7rem)!important;align-content:center;background:var(--orange-ink);color:var(--lotus)}
+#top.intro[hidden]{display:none!important}
+#top.intro::before{display:none}
+#top.intro>div:first-child{padding:0;max-width:44rem}
+#top .hello-heading{color:#172c29;font-size:clamp(2.4rem,7vw,5.7rem)}
+#top .hello-intro{color:#203a36;max-width:32em}
+#top .editable-content:focus{color:var(--orange-ink)}
+#work,#projects,#notes,#about{min-height:55vh;padding-top:clamp(2.25rem,7vw,5.25rem)!important;border-top:0!important}
+#work h2,#projects h2,#notes h2,#about h2{color:var(--orange-ink)}
+#contact{border-top-color:#c7e1dc!important}
+
+#top.intro{
+  background-color:#A1E6DD;
+  background-image:linear-gradient(140deg,var(--lotus) 8%,var(--lotus) 33%,#f7b38d 65%,var(--warm-orange) 85%);
+  background-size:125% 145%;
+  background-position:0 0;
+  animation:lotus-orange-flow 10s ease-in-out infinite alternate;
+}
+@keyframes lotus-orange-flow{
+  to{background-position:100% 100%}
+}
+@media(prefers-reduced-motion:reduce){#top.intro{animation:none;background-position:center}}
+#top.intro{color:#172c29}
+main[data-page="home"]{overscroll-behavior-x:contain}
+main[data-page="home"] section{touch-action:pan-y pinch-zoom}
+body.site-editing main[data-page="home"] section{touch-action:auto}
+.swipe-ripple{
+  position:fixed;z-index:3;pointer-events:none;width:132px;height:132px;border-radius:50%;
+  border:2px solid #9e3b15;outline:2px solid #a1e6dd;outline-offset:-11px;
+  background:radial-gradient(circle,transparent 48%,#a1e6dd52 100%);
+}
+</style></head><body>
+<main data-page="home"><div style="background: #f4faf8; color: #141414; font-family: 'Noto Sans SC', system-ui, sans-serif; min-height: 100vh;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+
+<header class="home-header">
+<a href="#top" class="home-brand"><span data-profile="name">王晓婉</span></a>
+<nav aria-label="主导航">
+<a href="#top">首页</a>
+<a href="#work">作品</a>
+<a href="#projects">项目</a>
+<a href="#notes">文章</a>
+<a href="#about">关于我</a>
+</nav>
+<div class="home-location" data-profile="headerLocation">上海 · 新媒体策划</div>
+</header>
+
+<section id="top" class="intro" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding: 88px 0 96px;">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 28px;">
+<h1 class="hello-heading" data-profile="headline">你好，我是王晓婉。</h1>
+<p class="hello-intro" data-profile="heroIntro">在上海做新媒体策划，主要做商业/品牌宣传视频的策划与剪辑，这里记录我的作品、项目和文章。</p>
+<div hidden>
+<a href="#work" class="primary" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #141414; color: #f4faf8; border-radius: 999px; font-size: 15px;">查看作品</a>
+<a href="#contact" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1px solid #141414; border-radius: 999px; font-size: 15px;">联系合作</a>
+</div>
+</div>
+
+<div hidden>
+<div class="hero-cover" data-site-image aria-label="视频封面">
+<span>视频封面</span>
+</div>
+</div>
+</section>
+
+<section id="work" hidden style="padding: 40px 0 96px; border-top: 1px solid #c7e1dc;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px;">
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9e3b15;">01</div>
+<h2 style="margin: 8px 0 0; font-family: 'Noto Serif SC', serif; font-size: 40px; font-weight: 600;">代表作</h2><div id="live-works" class="live-entries"></div>
+</div>
+<div hidden style="display: flex; gap: 20px; font-size: 13px; color: #3c5753; align-items: center;">
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; background: #141414; border-radius: 2px; display: inline-block;"></span>我负责</span>
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border: 1px solid #9A9A9A; border-radius: 2px; display: inline-block; box-sizing: border-box;"></span>团队协作</span>
+</div>
+</div>
+
+<a href="#work/advert" class="entry work-entry" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding-bottom: 48px; border-bottom: 1px solid #c7e1dc;">
+<div data-site-image style="flex: 1 1 560px; min-width: 0; aspect-ratio: 16 / 9; background: #d8f2ee; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #3c5753; font-size: 14px;">[封面帧 · 16:9]</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3c5753;">CLIP 01 · 00:00:30:00 · 2025</div>
+<h3 style="margin: 0; font-size: 28px; line-height: 1.35; font-weight: 700;">[品牌] [产品] 广告片</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3A3A3A;">一句话写出这支片子里你做的关键判断，比如为什么把产品镜头提前、为什么砍掉某段口播。[待填写]</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px;">
+<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #9A9A9A; color: #3c5753; border-radius: 3px;">策划</span>
+<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #9A9A9A; color: #3c5753; border-radius: 3px;">拍摄</span>
+<span style="padding: 4px 10px; font-size: 12px; background: #141414; color: #f4faf8; border-radius: 3px;">剪辑</span>
+<span style="padding: 4px 10px; font-size: 12px; background: #141414; color: #f4faf8; border-radius: 3px;">调色</span>
+<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #9A9A9A; color: #3c5753; border-radius: 3px;">包装</span>
+</div>
+<span style="font-size: 14px; color: #9e3b15;">看完整案例 →</span>
+</div>
+</a>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; padding-top: 48px;">
+<a href="#work/shorts" class="entry work-entry" style="display: flex; flex-direction: column; gap: 14px;">
+<div data-site-image style="aspect-ratio: 16 / 9; background: #d8f2ee; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #3c5753; font-size: 14px;">[封面帧]</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3c5753;">CLIP 02 · 00:00:15:00 · 2025</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700;">[品牌] 信息流短视频系列</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 6px;">
+<span style="padding: 4px 10px; font-size: 12px; background: #141414; color: #f4faf8; border-radius: 3px;">剪辑</span>
+<span style="padding: 4px 10px; font-size: 12px; background: #141414; color: #f4faf8; border-radius: 3px;">包装</span>
+<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #9A9A9A; color: #3c5753; border-radius: 3px;">拍摄</span>
+</div>
+</a>
+
+</div>
+</section>
+
+<section id="projects" hidden class="projects">
+<h2>项目</h2>
+<a href="#work/rethink" class="entry work-entry" style="display: flex; flex-direction: column; gap: 14px;">
+<div data-site-image style="aspect-ratio: 16 / 9; background: #d8f2ee; border: 1px dashed #9e3b15; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #3c5753; font-size: 14px;">[分镜稿 · 脚本]</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3c5753;">DRAFT 01 · 策划练习 · 2026</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700;">如果让我重新策划这支广告</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 6px;">
+<span style="padding: 4px 10px; font-size: 12px; background: #141414; color: #f4faf8; border-radius: 3px;">策划</span>
+<span style="padding: 4px 10px; font-size: 12px; background: #141414; color: #f4faf8; border-radius: 3px;">脚本</span>
+</div>
+</a>
+</section>
+
+<section id="notes" hidden style="padding: 40px 0 96px; border-top: 1px solid #c7e1dc;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px;">
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9e3b15;">02</div>
+<h2 style="margin: 8px 0 0; font-family: 'Noto Serif SC', serif; font-size: 40px; font-weight: 600;">文章</h2><div id="live-notes" class="live-entries"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #141414; background: #141414; color: #f4faf8; font: inherit; font-size: 14px;">全部</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #D6BBA3; background: transparent; color: #141414; font: inherit; font-size: 14px;">广告观察</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #D6BBA3; background: transparent; color: #141414; font: inherit; font-size: 14px;">策划练习</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #D6BBA3; background: transparent; color: #141414; font: inherit; font-size: 14px;">剪辑台日记</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column;">
+<a href="#notes/opening" class="entry note-entry" data-category="广告观察" style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #c7e1dc;">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3c5753; width: 96px;">2026.11.20</span>
+<span style="font-size: 13px; color: #3c5753; width: 80px;">广告观察</span>
+<span style="flex: 1 1 360px; font-size: 20px; font-weight: 500;">[示例] 这支广告前三秒为什么不给产品</span>
+<span style="color: #9e3b15;">→</span>
+</a>
+<a href="#notes/coffee" class="entry note-entry" data-category="策划练习" style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #c7e1dc;">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3c5753; width: 96px;">2026.11.08</span>
+<span style="font-size: 13px; color: #3c5753; width: 80px;">策划练习</span>
+<span style="flex: 1 1 360px; font-size: 20px; font-weight: 500;">[示例] 给一家社区咖啡店写三版 15 秒脚本</span>
+<span style="color: #9e3b15;">→</span>
+</a>
+<a href="#notes/editing" class="entry note-entry" data-category="剪辑台日记" style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #c7e1dc;">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3c5753; width: 96px;">2026.10.26</span>
+<span style="font-size: 13px; color: #3c5753; width: 80px;">剪辑台日记</span>
+<span style="flex: 1 1 360px; font-size: 20px; font-weight: 500;">[示例] 甲方说“再燃一点”，我改了哪几刀</span>
+<span style="color: #9e3b15;">→</span>
+</a>
+</div>
+</section>
+
+<section id="about" hidden style="display: flex; flex-wrap: wrap; gap: 56px; padding: 40px 0 96px; border-top: 1px solid #c7e1dc;">
+<div style="flex: 1 1 280px; min-width: 0;">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9e3b15;">03</div>
+<h2 style="margin: 8px 0 28px; font-family: 'Noto Serif SC', serif; font-size: 40px; font-weight: 600;">关于我</h2>
+<div data-site-image style="width: 120px; height: 120px; border-radius: 50%; background: #d8f2ee; display: flex; align-items: center; justify-content: center; color: #3c5753; font-size: 13px;">[头像]</div>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px;">
+<p style="margin: 0; font-size: 18px; line-height: 1.9; color: #3A3A3A;" data-profile="bio">我做广告视频剪辑，正在探索从后期走向内容策划。</p>
+<div data-profile="experience" hidden></div>
+</div>
+</section>
+
+<section id="contact" hidden style="padding: 80px 0; border-top: 1px solid #141414; display: flex; flex-direction: column; gap: 28px;">
+<h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-size: clamp(36px, 5vw, 64px); font-weight: 900; line-height: 1.2;">关于作品、合作或创意，<br>欢迎联系我<span style="color: #9e3b15;">。</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: 16px;">
+<a data-profile="email" hidden></a>
+<span data-profile="wechat" hidden></span>
+<a data-profile="xiaohongshu" hidden></a>
+<a data-profile="bilibili" hidden></a>
+</div>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 24px 0 40px; font-size: 13px; color: #3c5753; border-top: 1px solid #c7e1dc;">
+<span>© 2026 wxw · 本站内容由我亲自挑选发布</span>
+<a id="manage-link" href="http://127.0.0.1:4173/admin">管理员登录</a>
+</footer>
+
+</div>
+</div></main>
+<main data-page="work/advert" data-title="[品牌] [产品] 广告片" hidden><div style="background: #f4faf8; color: #141414; font-family: 'Noto Sans SC', system-ui, sans-serif;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; border-bottom: 1px solid #c7e1dc;">
+<a href="#work" style="font-size: 15px;">← 全部作品</a>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3c5753;">CLIP 01 / 03</span>
+</header>
+
+<section style="padding: 64px 0 40px; display: flex; flex-direction: column; gap: 24px;">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9e3b15;">CLIP 01 · 广告视频</div>
+<h1 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: clamp(36px, 5vw, 64px); line-height: 1.2;">[品牌] [产品] 广告片</h1>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border-top: 1px solid #c7e1dc; border-bottom: 1px solid #c7e1dc;">
+<div style="padding: 18px 0;"><div style="font-size: 12px; color: #3c5753;">品牌</div><div data-case="brand" style="font-size: 16px; margin-top: 6px;">[品牌名]</div></div>
+<div style="padding: 18px 0;"><div style="font-size: 12px; color: #3c5753;">时长</div><div data-case="duration" style="font-family: 'JetBrains Mono', monospace; font-size: 16px; margin-top: 6px;">00:00:30:00</div></div>
+<div style="padding: 18px 0;"><div style="font-size: 12px; color: #3c5753;">投放</div><div data-case="placement" style="font-size: 16px; margin-top: 6px;">[抖音 / 电梯屏]</div></div>
+<div style="padding: 18px 0;"><div style="font-size: 12px; color: #3c5753;">年份</div><div data-case="year" style="font-size: 16px; margin-top: 6px;">2025</div></div>
+<div style="padding: 18px 0;"><div style="font-size: 12px; color: #3c5753;">团队</div><div data-case="team" style="font-size: 16px; margin-top: 6px;">[X] 人</div></div>
+</div>
+</section>
+
+<section style="padding-bottom: 72px;">
+<div data-case-player class="case-player">视频待添加</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 48px; padding: 48px 0 72px; border-top: 1px solid #c7e1dc;">
+<div style="flex: 1 1 260px;">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9e3b15;">A</div>
+<h2 style="margin: 8px 0 0; font-family: 'Noto Serif SC', serif; font-size: 32px; font-weight: 600;">我负责的部分</h2>
+<p style="margin: 16px 0 0; font-size: 14px; line-height: 1.8; color: #3c5753;">实心是我做的，空心是团队其他人做的。</p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column;">
+<div style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #c7e1dc;"><span style="flex: 0 0 64px; padding: 4px 0; text-align: center; font-size: 13px; border: 1px solid #9A9A9A; color: #3c5753; border-radius: 3px;">策划</span><span data-case="role1" style="font-size: 15px; line-height: 1.8; color: #3c5753;">[谁负责] · 我参与了脚本讨论，提出 [具体建议]</span></div>
+<div style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #c7e1dc;"><span style="flex: 0 0 64px; padding: 4px 0; text-align: center; font-size: 13px; border: 1px solid #9A9A9A; color: #3c5753; border-radius: 3px;">拍摄</span><span data-case="role2" style="font-size: 15px; line-height: 1.8; color: #3c5753;">[谁负责]</span></div>
+<div style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #c7e1dc;"><span style="flex: 0 0 64px; padding: 4px 0; text-align: center; font-size: 13px; background: #141414; color: #f4faf8; border-radius: 3px;">剪辑</span><span data-case="role3" style="font-size: 15px; line-height: 1.8;">从 [X] 小时素材里粗剪、精剪到定版，前后出了 [X] 版。</span></div>
+<div style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #c7e1dc; border-bottom: 1px solid #c7e1dc;"><span style="flex: 0 0 64px; padding: 4px 0; text-align: center; font-size: 13px; background: #141414; color: #f4faf8; border-radius: 3px;">调色</span><span data-case="role4" style="font-size: 15px; line-height: 1.8;">[色调方向，为什么这样调]</span></div>
+</div>
+</section>
+
+<section style="padding: 48px 0 72px; border-top: 1px solid #c7e1dc;">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9e3b15;">B</div>
+<h2 style="margin: 8px 0 12px; font-family: 'Noto Serif SC', serif; font-size: 32px; font-weight: 600;">创作思路 · 剪辑决策表</h2>
+<p style="margin: 0 0 32px; font-size: 15px; line-height: 1.8; color: #3c5753; max-width: 40em;">按时间码记录关键剪辑决定，以及做这些选择的理由。</p>
+<div style="display: flex; flex-direction: column;">
+<div style="display: grid; grid-template-columns: var(--decision-grid); gap: 24px; padding: 24px 0; border-top: 1px solid #141414;">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px;"><div data-case="time1">00:00 → 00:03</div><div style="font-size: 12px; color: #3c5753; margin-top: 6px;">开场</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px;">
+<div data-site-image style="flex: 0 1 200px; min-width: 0; aspect-ratio: 16 / 9; background: #d8f2ee; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #3c5753;">[关键帧]</div>
+<div data-case="decision1" style="flex: 1 1 280px; font-size: 16px; line-height: 1.85;"><strong style="font-weight: 700;">[决策]</strong> 原脚本是 [A]，我改成了 [B]。<br><span style="color: #3c5753;">理由：[一句话]</span></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: var(--decision-grid); gap: 24px; padding: 24px 0; border-top: 1px solid #c7e1dc;">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px;"><div data-case="time2">00:03 → 00:18</div><div style="font-size: 12px; color: #3c5753; margin-top: 6px;">卖点</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px;">
+<div data-site-image style="flex: 0 1 200px; min-width: 0; aspect-ratio: 16 / 9; background: #d8f2ee; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #3c5753;">[关键帧]</div>
+<div data-case="decision2" style="flex: 1 1 280px; font-size: 16px; line-height: 1.85;"><strong style="font-weight: 700;">[决策]</strong> 节奏怎么卡音乐、哪几刀删掉了。<br><span style="color: #3c5753;">理由：[一句话]</span></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: var(--decision-grid); gap: 24px; padding: 24px 0; border-top: 1px solid #c7e1dc; border-bottom: 1px solid #c7e1dc;">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px;"><div data-case="time3">00:18 → 00:30</div><div style="font-size: 12px; color: #3c5753; margin-top: 6px;">收尾</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px;">
+<div data-site-image style="flex: 0 1 200px; min-width: 0; aspect-ratio: 16 / 9; background: #d8f2ee; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #3c5753;">[关键帧]</div>
+<div data-case="decision3" style="flex: 1 1 280px; font-size: 16px; line-height: 1.85;"><strong style="font-weight: 700;">[决策]</strong> 结尾停留多久、口号怎么出。<br><span style="color: #3c5753;">理由：[一句话]</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 48px 0 72px; border-top: 1px solid #c7e1dc;">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9e3b15;">C</div>
+<h2 style="margin: 8px 0 32px; font-family: 'Noto Serif SC', serif; font-size: 32px; font-weight: 600;">脚本与素材</h2>
+<div style="overflow-x: auto; border: 1px solid #c7e1dc; border-radius: 4px; background: #FFFFFF;">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; line-height: 1.7;">
+<thead><tr style="background: #ffe9dc; text-align: left;"><th style="padding: 12px 16px; width: 64px; font-weight: 500;">镜号</th><th style="padding: 12px 16px; font-weight: 500;">画面</th><th style="padding: 12px 16px; font-weight: 500;">台词 / 字幕</th><th style="padding: 12px 16px; width: 80px; font-weight: 500;">时长</th></tr></thead>
+<tbody><tr style="border-top: 1px solid #c7e1dc;"><td data-case="script11" style="padding: 12px 16px; font-family: 'JetBrains Mono', monospace;">01</td><td data-case="script12" style="padding: 12px 16px;">[画面描述]</td><td data-case="script13" style="padding: 12px 16px;">[台词]</td><td data-case="script14" style="padding: 12px 16px; font-family: 'JetBrains Mono', monospace;">3s</td></tr><tr style="border-top: 1px solid #c7e1dc;"><td data-case="script21" style="padding: 12px 16px; font-family: 'JetBrains Mono', monospace;">02</td><td data-case="script22" style="padding: 12px 16px;">[画面描述]</td><td data-case="script23" style="padding: 12px 16px;">[台词]</td><td data-case="script24" style="padding: 12px 16px; font-family: 'JetBrains Mono', monospace;">5s</td></tr><tr style="border-top: 1px solid #c7e1dc;"><td data-case="script31" style="padding: 12px 16px; font-family: 'JetBrains Mono', monospace;">03</td><td data-case="script32" style="padding: 12px 16px;">[画面描述]</td><td data-case="script33" style="padding: 12px 16px;">[台词]</td><td data-case="script34" style="padding: 12px 16px; font-family: 'JetBrains Mono', monospace;">4s</td></tr></tbody>
+</table>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; margin-top: 24px;">
+<div data-site-image style="aspect-ratio: 4 / 3; background: #d8f2ee; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #3c5753;">[现场照片]</div>
+<div data-site-image style="aspect-ratio: 4 / 3; background: #d8f2ee; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #3c5753;">[剪辑时间线截图]</div>
+<div data-site-image style="aspect-ratio: 4 / 3; background: #d8f2ee; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #3c5753;">[调色前后对比]</div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 48px; padding: 48px 0 72px; border-top: 1px solid #c7e1dc;">
+<div style="flex: 1 1 260px;">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9e3b15;">D</div>
+<h2 style="margin: 8px 0 0; font-family: 'Noto Serif SC', serif; font-size: 32px; font-weight: 600;">如果重做一次</h2>
+</div>
+<p data-case="review" style="flex: 2 1 520px; margin: 0; font-size: 18px; line-height: 1.9; color: #3A3A3A;">[站在策划的角度回看：如果从脚本阶段就由你来定，你会怎么改？这一段最能体现你想转方向的理由。]</p>
+</section>
+
+<a href="#work/shorts" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 40px 0 64px; border-top: 1px solid #141414;">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3c5753;">NEXT · CLIP 02</span>
+<span style="font-family: 'Noto Serif SC', serif; font-size: 28px; font-weight: 600;">[品牌] 信息流短视频系列 →</span>
+</a>
+
+</div>
+</div></main>
+<main data-page="notes/opening" data-title="[示例] 这支广告前三秒为什么不给产品" hidden><div style="max-width: 720px; min-height: 100vh; margin: auto; box-sizing: border-box; background: #f4faf8; color: #141414; font-family: 'Noto Sans SC', system-ui, sans-serif; display: flex; flex-direction: column;">
+
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; border-bottom: 1px solid #c7e1dc;">
+<a href="#notes" style="display: flex; align-items: center; min-height: 44px; font-size: 15px;">← 笔记</a>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3c5753;">NOTE 014</span>
+</header>
+
+<article style="padding: 28px 16px 40px; display: flex; flex-direction: column; gap: 22px;">
+<div style="display: flex; gap: 10px; align-items: center; font-size: 12px; color: #3c5753;">
+<span style="padding: 3px 9px; border: 1px solid #9A9A9A; border-radius: 3px;">广告观察</span>
+<span style="font-family: 'JetBrains Mono', monospace;">2026.11.20 · 4 分钟</span>
+</div>
+<h1 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 30px; line-height: 1.35;">[示例] 这支广告前三秒为什么不给产品</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #3A3A3A;">[开头一段：你看到了什么，为什么停下来想。专栏可以很短，写清一个观察就够。]</p>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px;">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;">
+<div style="aspect-ratio: 9 / 16; background: #d8f2ee; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #3c5753;">00:01</div>
+<div style="aspect-ratio: 9 / 16; background: #d8f2ee; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #3c5753;">00:02</div>
+<div style="aspect-ratio: 9 / 16; background: #d8f2ee; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #3c5753;">00:03</div>
+</div>
+<figcaption style="font-size: 12px; color: #3c5753;">[逐帧截图 · 标出你注意到的地方]</figcaption>
+</figure>
+
+<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #3A3A3A;">[第二段：你的分析。从剪辑角度看节奏、从策划角度看意图。]</p>
+
+<blockquote style="margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-family: 'Noto Serif SC', serif; font-size: 48px; line-height: 0.6; color: #9e3b15;" aria-hidden="true">“</span>
+<p style="margin: 0; font-family: 'Noto Serif SC', serif; font-size: 22px; font-weight: 600; line-height: 1.6;">[一句你自己的判断，最想让读者记住的那句。]</p>
+</blockquote>
+
+<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #3A3A3A;">[第三段：如果是我来做，会怎么改。这里能自然地接到你的策划能力。]</p>
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #ffe9dc; border-radius: 6px;">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3c5753;">我的改法 · 15 秒</div>
+<div style="font-size: 15px; line-height: 1.8;"><span style="font-family: 'JetBrains Mono', monospace; color: #3c5753; margin-right: 8px;">0–3s</span>[画面]</div>
+<div style="font-size: 15px; line-height: 1.8;"><span style="font-family: 'JetBrains Mono', monospace; color: #3c5753; margin-right: 8px;">3–10s</span>[画面]</div>
+<div style="font-size: 15px; line-height: 1.8;"><span style="font-family: 'JetBrains Mono', monospace; color: #3c5753; margin-right: 8px;">10–15s</span>[画面]</div>
+</div>
+</article>
+
+<a href="#notes/coffee" style="margin: 0 16px; padding: 24px 0; border-top: 1px solid #141414; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3c5753;">下一篇 · 策划练习</span>
+<span style="font-size: 18px; font-weight: 500; line-height: 1.5;">[示例] 给一家社区咖啡店写三版 15 秒脚本 →</span>
+</a>
+
+<a href="#work/advert" style="margin: 8px 16px 0; display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid #141414; border-radius: 999px; font-size: 15px;">去看我的代表作</a>
+
+<footer style="margin-top: auto; padding: 20px 16px 32px; display: flex; justify-content: space-between; font-size: 12px; color: #3c5753; border-top: 1px solid #c7e1dc;">
+<span>© 2026 wxw</span><span>RSS</span>
+</footer>
+</div></main>
+<main data-page="work/shorts" data-title="[品牌] 信息流短视频系列" hidden><article class="pending"><a href="#work">← 全部作品</a><p>广告视频</p><h1>[品牌] 信息流短视频系列</h1><p>案例内容和素材待补充。</p></article></main>
+<main data-page="work/rethink" data-title="如果让我重新策划这支广告" hidden><article class="pending"><a href="#work">← 全部作品</a><p>策划练习</p><h1>如果让我重新策划这支广告</h1><p>案例内容和素材待补充。</p></article></main>
+<main data-page="notes/coffee" data-title="[示例] 给一家社区咖啡店写三版 15 秒脚本" hidden><article class="pending"><a href="#notes">← 全部笔记</a><p>策划练习</p><h1>[示例] 给一家社区咖啡店写三版 15 秒脚本</h1><p>笔记正文待补充。</p></article></main>
+<main data-page="notes/editing" data-title="[示例] 甲方说“再燃一点”，我改了哪几刀" hidden><article class="pending"><a href="#notes">← 全部笔记</a><p>剪辑台日记</p><h1>[示例] 甲方说“再燃一点”，我改了哪几刀</h1><p>笔记正文待补充。</p></article></main>
+<dialog class="visibility-dialog" id="visibility-dialog" aria-labelledby="visibility-question">
+<h2 id="visibility-question">是否让访客观看？</h2>
+<p>选「否」，这次保存的内容只对管理员可见。</p>
+<form method="dialog"><button value="yes">是 · 访客可见</button><button value="no">否 · 仅我可见</button><button value="cancel" autofocus>取消</button></form>
+</dialog>
+<script>
+const pages = [...document.querySelectorAll('[data-page]')];
+let active;
+const sectionIds = ['top', 'work', 'projects', 'notes', 'about', 'contact'];
+const navigation = [...document.querySelectorAll('.home-header nav a')];
+let swipeMotion;
+let sectionMotion;
+function navigate() {
+  const key = location.hash.slice(1);
+  const motion = swipeMotion?.destination === key ? swipeMotion : null;
+  swipeMotion = null;
+  const target = pages.find(page => page.dataset.page === key) || pages[0];
+  const sectionKey = key === 'contact' ? 'about' : sectionIds.includes(key) ? key : 'top';
+  for (const page of pages) page.hidden = page !== target;
+  for (const id of sectionIds) {
+    document.getElementById(id).hidden = id !== sectionKey && !(id === 'contact' && sectionKey === 'about');
+  }
+  for (const link of navigation) {
+    if (link.hash === '#' + sectionKey) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  document.title = target.dataset.title
+    ? target.dataset.title + ' · wxw'
+    : (navigation.find(link => link.hash === '#' + sectionKey)?.textContent.trim() || '首页') + ' · wxw';
+  if (target !== active || key) {
+    window.scrollTo(0, 0);
+    const section = target === pages[0] ? document.getElementById(sectionKey) : target;
+    if (key === 'contact') document.getElementById('contact').scrollIntoView();
+    const heading = section.querySelector('h1, h2, [role=heading]');
+    if (heading && key && !motion) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }
+  active = target;
+  sectionMotion?.cancel();
+  if (motion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sectionMotion = document.getElementById(sectionKey).animate(
+      [{ transform: 'translateX(' + (motion.step * 17) + 'px)', opacity: .86 }, { transform: 'translateX(0)', opacity: 1 }],
+      { duration: 180, easing: 'cubic-bezier(.2,.7,.24,1)' }
+    );
+    showSwipeRipple(motion.x, motion.y);
+  }
+}
+window.addEventListener('hashchange', navigate);
+navigate();
+const swipePages = ['top', 'work', 'projects', 'notes', 'about'];
+const swipeSurface = pages[0];
+function canSwipe(target, trackpad = false) {
+  if (active !== swipeSurface || document.body.classList.contains('site-editing') ||
+      document.querySelector('dialog[open]')) return false;
+  if (!(target instanceof Element) || target.closest('video, iframe, input, textarea, select, [contenteditable=true], [contenteditable=plaintext-only]') ||
+      (!trackpad && target.closest('nav, button'))) return false;
+  for (let node = target; node && node !== swipeSurface; node = node.parentElement) {
+    if (node.scrollWidth > node.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(node).overflowX)) return false;
+  }
+  return true;
+}
+function showSwipeRipple(x, y) {
+  const ripple = document.createElement('span');
+  ripple.className = 'swipe-ripple';
+  ripple.setAttribute('aria-hidden', 'true');
+  ripple.style.left = Math.max(18, Math.min(window.innerWidth - 18, x)) + 'px';
+  ripple.style.top = Math.max(18, Math.min(window.innerHeight - 18, y)) + 'px';
+  document.body.append(ripple);
+  const animation = ripple.animate(
+    [{ transform: 'translate(-50%, -50%) scale(.18)', opacity: .8 },
+     { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 }],
+    { duration: 540, easing: 'cubic-bezier(.18,.62,.3,1)' }
+  );
+  animation.finished.then(() => ripple.remove(), () => ripple.remove());
+}
+function swipePage(step, x, y) {
+  const hash = location.hash.slice(1);
+  const current = hash === 'contact' ? 'about' : swipePages.includes(hash) ? hash : 'top';
+  const next = swipePages[swipePages.indexOf(current) + step];
+  if (!next) return;
+  swipeMotion = { destination: next, step, x, y };
+  location.hash = next;
+}
+let touchStart;
+swipeSurface.addEventListener('touchstart', event => {
+  const touch = event.touches[0];
+  touchStart = event.touches.length === 1 && touch.clientX > 24 &&
+    touch.clientX < window.innerWidth - 24 && canSwipe(event.target)
+    ? { x: touch.clientX, y: touch.clientY } : null;
+}, { passive: true });
+swipeSurface.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
+swipeSurface.addEventListener('touchend', event => {
+  const start = touchStart;
+  touchStart = null;
+  if (!start || event.touches.length || !canSwipe(event.target)) return;
+  const touch = event.changedTouches[0];
+  if (!touch) return;
+  const dx = touch.clientX - start.x;
+  const dy = touch.clientY - start.y;
+  if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) swipePage(dx < 0 ? 1 : -1, touch.clientX, touch.clientY);
+}, { passive: true });
+let trackpadDistance = 0;
+let lastTrackpadEvent = -Infinity;
+let lastTrackpadTurn = -Infinity;
+let trackpadDirection = 0;
+let trackpadPeak = 0;
+let trackpadValley = Infinity;
+window.addEventListener('wheel', event => {
+  if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY) * 1.4 ||
+      !canSwipe(event.target, true)) return;
+  if (event.cancelable) event.preventDefault();
+  const now = event.timeStamp;
+  const delta = event.deltaX * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerWidth : 1);
+  const direction = Math.sign(delta);
+  const speed = Math.abs(delta);
+  const fresh = now - lastTrackpadEvent > 75 || direction !== trackpadDirection;
+  lastTrackpadEvent = now;
+  if (fresh) {
+    trackpadDistance = 0;
+    lastTrackpadTurn = -Infinity;
+    trackpadDirection = direction;
+    trackpadPeak = 0;
+  }
+  if (Number.isFinite(lastTrackpadTurn)) {
+    const accelerated = now - lastTrackpadTurn >= 45 &&
+      trackpadValley <= Math.max(8, trackpadPeak * .4) &&
+      speed >= Math.max(12, trackpadValley * 1.8);
+    if (!accelerated) {
+      trackpadPeak = Math.max(trackpadPeak, speed);
+      trackpadValley = Math.min(trackpadValley, speed);
+      return;
+    }
+    trackpadDistance = 0;
+    lastTrackpadTurn = -Infinity;
+    trackpadPeak = 0;
+  }
+  trackpadPeak = Math.max(trackpadPeak, speed);
+  trackpadDistance += speed;
+  if (trackpadDistance < 45) return;
+  lastTrackpadTurn = now;
+  trackpadValley = Infinity;
+  swipePage(direction, event.clientX, event.clientY);
+}, { passive: false });
+const filters = [...document.querySelectorAll('#notes button')];
+const entries = [...document.querySelectorAll('.note-entry')];
+for (const button of filters) {
+  button.setAttribute('aria-pressed', String(button === filters[0]));
+  button.addEventListener('click', () => {
+    for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
+    for (const entry of entries) entry.hidden = button !== filters[0] && entry.dataset.category !== button.textContent.trim();
+  });
+}
+
+if (location.protocol !== 'file:') {
+  const access = document.querySelector('#manage-link');
+  access.href = '/admin';
+  async function updatePortfolio() {
+    const session = await fetch('/api/session').then(response => response.json());
+
+    access.textContent = session.role === 'admin' ? '管理 / 投稿' : session.role === 'visitor' ? '退出' : '管理员登录';
+    if (session.role === 'visitor') {
+      access.href = '/portfolio';
+      access.onclick = async event => {
+        event.preventDefault();
+        await fetch('/api/logout', { method: 'POST' });
+        location.reload();
+      };
+    }
+    const [profile, works, savedEntries, blocks] = await Promise.all(
+      ['/api/profile', '/api/works', '/api/portfolio-entries', '/api/site-blocks'].map(url => entryRequest(url))
+    );
+    setupEntries(session.role, savedEntries);
+    applyProfile(profile);
+    if (session.role === 'admin') enableEditing(profile);
+    setupSiteBlocks(session.role, blocks);
+    for (const work of works.filter(item => item.published)) {
+      const link = document.createElement('a');
+      link.href = '/?work=' + encodeURIComponent(work.id);
+      link.textContent = work.title;
+      document.querySelector(work.type === '日常想法' ? '#live-notes' : '#live-works').append(link);
+    }
+  }
+  const profileNodes = [...document.querySelectorAll('[data-profile]')].map(node => ({
+    node, original: node.textContent, originallyHidden: node.hidden
+  }));
+  function applyProfile(profile) {
+    for (const { node, original, originallyHidden } of profileNodes) {
+      const key = node.dataset.profile;
+      const value = profile[key];
+      node.hidden = !value && originallyHidden;
+      if (!value) {
+        node.textContent = original;
+        node.removeAttribute('href');
+      } else if (key === 'email') {
+        node.href = 'mailto:' + value;
+        node.textContent = value;
+      } else if (key === 'xiaohongshu' || key === 'bilibili') {
+        node.href = value;
+        node.textContent = key === 'bilibili' ? 'B 站' : '小红书';
+      } else {
+        node.textContent = key === 'wechat' ? '微信 ' + value : value;
+      }
+    }
+  }
+  function chooseVisibility() {
+    const dialog = document.querySelector('#visibility-dialog');
+    dialog.returnValue = 'cancel';
+    return new Promise(resolve => {
+      dialog.addEventListener('close', () => resolve(dialog.returnValue), { once: true });
+      dialog.showModal();
+    });
+  }
+  function enableEditing(profile) {
+    const labels = {
+      name: '昵称', headerLocation: '城市与职业', headline: '首页标题', heroIntro: '首页副标题', bio: '关于我',
+      experience: '工作经历', email: '邮箱', wechat: '微信', xiaohongshu: '小红书链接', bilibili: 'B 站链接'
+    };
+    for (const { node, original, originallyHidden } of profileNodes) {
+      const key = node.dataset.profile;
+      const multiline = ['heroIntro', 'bio', 'experience'].includes(key);
+      const wrapper = control('span', undefined, { class: 'profile-field' + (multiline ? ' block' : '') });
+      const editable = control('span', profile[key] || original, {
+        class: 'editable-content', contenteditable: 'plaintext-only', role: 'textbox',
+        'aria-label': labels[key], 'aria-multiline': String(multiline), 'data-placeholder': '点这里填写' + labels[key]
+      });
+      if (node.hasAttribute('style')) editable.setAttribute('style', node.getAttribute('style'));
+      if (node.classList.length) editable.classList.add(...node.classList);
+      if (key === 'headline') { wrapper.classList.add('block'); wrapper.setAttribute('role', 'heading'); wrapper.setAttribute('aria-level', '1'); }
+      if (originallyHidden) wrapper.append(control('small', labels[key]));
+      const actions = control('span', undefined, { class: 'profile-actions' });
+      const save = control('button', '保存', { type: 'button' });
+      const status = control('span', '', { role: 'status' });
+      const visibility = control('small', profile._private?.includes(key) ? '仅自己可见' : '');
+      actions.append(save, status);
+      wrapper.append(editable, visibility, actions);
+      if (key === 'name') node.closest('a').replaceWith(wrapper);
+      else node.replaceWith(wrapper);
+      editable.addEventListener('input', () => {
+        wrapper.dataset.dirty = '';
+        status.textContent = '';
+      });
+      editable.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && (!multiline || event.metaKey || event.ctrlKey)) {
+          event.preventDefault();
+          save.click();
+        }
+      });
+      save.onclick = async () => {
+        const value = editable.innerText.trim();
+        save.disabled = true;
+        try {
+          const choice = await chooseVisibility();
+          if (choice === 'cancel') return;
+          const updated = await postEntry('/api/profile', { field: key, value, published: choice === 'yes' });
+          editable.textContent = updated[key] || original;
+          visibility.textContent = choice === 'yes' ? '访客可见' : '仅自己可见';
+          delete wrapper.dataset.dirty;
+          status.textContent = '已保存';
+        } catch (error) {
+          status.textContent = error.message;
+        } finally {
+          save.disabled = false;
+        }
+      };
+    }
+  }
+  async function entryRequest(path, options) {
+    const response = await fetch(path, options);
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || '操作失败，请重试。');
+    return result;
+  }
+  function postEntry(path, value) {
+    return entryRequest(path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value)
+    });
+  }
+  function control(tag, text, attributes = {}) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    return node;
+  }
+  function detailForm(page, label) {
+    const editor = control('details', undefined, { class: 'detail-editor' });
+    const form = control('form');
+    editor.append(control('summary', label), form);
+    page.prepend(editor);
+    return form;
+  }
+  function field(form, label, input) {
+    const container = control('label', label);
+    container.append(input);
+    form.append(container);
+  }
+  function submitForm(form, label, save) {
+    const button = control('button', label, { type: 'submit' });
+    const status = control('p', '', { role: 'status', class: 'edit-status' });
+    form.append(button, status);
+    form.onsubmit = async event => {
+      event.preventDefault();
+      button.disabled = true;
+      status.textContent = '正在处理…';
+      try {
+        await save(new FormData(form), status);
+      } catch (error) {
+        status.textContent = error.message || '操作失败，请重试。';
+      } finally {
+        button.disabled = false;
+      }
+    };
+  }
+  function makeEditable(node, label) {
+    node.setAttribute('contenteditable', 'plaintext-only');
+    node.setAttribute('role', 'textbox');
+    node.setAttribute('aria-label', label);
+    node.setAttribute('data-placeholder', '点这里填写' + label);
+    node.classList.add('editable-content');
+  }
+  function renderVideoLink(url, container) {
+    const link = control('a', '打开视频链接', { href: url.href, target: '_blank', rel: 'noopener noreferrer' });
+    const bvid = url.hostname === 'www.bilibili.com' || url.hostname === 'bilibili.com'
+      ? /^\/video\/(BV[0-9A-Za-z]{10})(?:\/|$)/.exec(url.pathname)?.[1] : null;
+    if (bvid) {
+      container.append(control('iframe', undefined, {
+        src: 'https://player.bilibili.com/player.html?bvid=' + bvid + '&autoplay=0',
+        title: 'B 站视频', loading: 'lazy', allowfullscreen: '', referrerpolicy: 'no-referrer'
+      }));
+    } else if (/\.(mp4|webm)$/i.test(url.pathname)) {
+      container.append(control('video', undefined, { src: url.href, controls: '', playsinline: '', preload: 'metadata' }));
+    }
+    container.append(link);
+  }
+  function setupEntries(role, records) {
+    const bySlot = new Map(records.map(entry => [entry.slot, entry]));
+    for (const page of pages.slice(1)) {
+      const slot = page.dataset.page;
+      const entry = bySlot.get(slot);
+      const note = slot.startsWith('notes/');
+      const player = page.querySelector('[data-case-player]');
+      const caseFields = [...page.querySelectorAll('[data-case]')];
+      if (player && entry) {
+        const title = page.querySelector('h1');
+        title.textContent = entry.title;
+        if (!entry.published) title.before(control('p', '草稿 · 仅管理员可见', { class: 'case-status' }));
+        if (entry.text) title.after(control('div', entry.text, { class: 'entry-body' }));
+        for (const node of caseFields) node.textContent = entry.caseFields?.[node.dataset.case] || '';
+      }
+      if (entry && !player) {
+        const article = control('article', undefined, { class: 'pending saved-entry' });
+        article.append(control('a', note ? '← 全部笔记' : '← 全部作品', { href: note ? '#notes' : '#work' }));
+        if (!entry.published) article.append(control('p', '草稿'));
+        article.append(control('h1', entry.title));
+        if (entry.text || role === 'admin') article.append(control('div', entry.text, { class: 'entry-body' }));
+        for (const file of entry.files) {
+          const src = '/media/' + file.id;
+          article.append(file.mime.startsWith('image/')
+            ? control('img', undefined, { src, alt: file.title })
+            : control('video', undefined, { src, controls: '', playsinline: '', preload: 'metadata' }));
+        }
+        page.replaceChildren(article);
+      }
+      if (entry) {
+        page.dataset.title = entry.title;
+        const link = document.querySelector('.entry[href="#' + slot + '"]');
+        const heading = link?.querySelector(note ? 'span:nth-child(3)' : 'h3');
+        if (heading?.firstChild?.nodeType === Node.TEXT_NODE) heading.firstChild.data = entry.title;
+      }
+      const mediaArea = player || page.querySelector('.saved-entry');
+      if (mediaArea && entry?.videoUrl) {
+        if (player) player.replaceChildren();
+        renderVideoLink(new URL(entry.videoUrl), mediaArea);
+      }
+      if (player && entry?.files.length) {
+        if (!entry.videoUrl) player.replaceChildren();
+        for (const file of entry.files) {
+          const src = '/media/' + file.id;
+          player.append(file.mime.startsWith('image/')
+            ? control('img', undefined, { src, alt: file.title })
+            : control('video', undefined, { src, controls: '', playsinline: '', preload: 'metadata' }));
+        }
+      }
+      if (role === 'admin') {
+        const title = page.querySelector('h1');
+        const placeholder = !entry && page.querySelector('.pending > p:last-child');
+        const body = page.querySelector('.entry-body') || placeholder || control('div', '', { class: 'entry-body' });
+        if (placeholder) placeholder.textContent = '';
+        if (!body.isConnected) title.after(body);
+        body.classList.add('entry-body');
+        makeEditable(title, '标题');
+        makeEditable(body, '正文');
+        const labels = { brand: '品牌', duration: '时长', placement: '投放', year: '年份', team: '团队',
+          role: '项目分工', decision: '剪辑思路', time: '时间码', script: '分镜表内容', review: '复盘' };
+        for (const node of caseFields) {
+          if (!entry && /\[.+?\]/.test(node.textContent)) node.textContent = '';
+          makeEditable(node, labels[node.dataset.case.replace(/\d/g, '')]);
+        }
+        body.setAttribute('aria-multiline', 'true');
+        title.addEventListener('keydown', event => {
+          if (event.key === 'Enter') { event.preventDefault(); body.focus(); }
+        });
+        const form = control('form', undefined, { class: 'inline-entry-tools' });
+        const uploadLabel = control('label', '＋ 添加图片 / 视频', { class: 'attach-entry' });
+        const uploads = control('input', undefined, { type: 'file', multiple: '', accept: 'image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime' });
+        const selection = control('small', '', { role: 'status' });
+        uploadLabel.append(uploads);
+        uploads.onchange = () => {
+          selection.textContent = Array.from(uploads.files, file => file.name).join('、');
+        };
+        if (player) uploadLabel.firstChild.textContent = '＋ 上传图片 / 视频';
+        form.append(uploadLabel, selection);
+        const videoUrl = control('input', undefined, {
+          type: 'url', name: 'videoUrl', placeholder: 'https://www.bilibili.com/video/…', maxlength: '2000'
+        });
+        videoUrl.value = entry?.videoUrl || '';
+        field(form, '视频链接', videoUrl);
+        const lastMedia = [...page.querySelectorAll('.saved-entry img, .saved-entry video')].at(-1);
+        (player || lastMedia || body).after(form);
+        if (entry?.files.length) {
+          const attachments = control('details', undefined, { class: 'attachment-settings' });
+          attachments.append(control('summary', '管理已上传附件'));
+          for (const file of entry.files) {
+            const keep = control('input', undefined, { type: 'checkbox', name: 'keep', value: file.id, checked: '' });
+            field(attachments, '保留 ' + file.title, keep);
+          }
+          form.append(attachments);
+        }
+        const staged = new Map();
+        submitForm(form, '保存内容', async (values, status) => {
+          const editableTitle = title.innerText.replace(/\s+/g, ' ').trim();
+          const editableBody = body.innerText.trim();
+          if (!editableTitle || editableTitle.length > 120) throw new Error('请输入 1–120 字的标题。');
+          if (editableBody.length > 100000) throw new Error('正文最多 10 万字。');
+          const files = values.getAll('keep');
+          const selected = [...uploads.files];
+          if (files.length + selected.length > 20) throw new Error('每篇最多添加 20 个素材');
+          if (selected.some(file => file.size > 200 * 1024 * 1024)) throw new Error('单个文件最多 200 MB');
+          const choice = await chooseVisibility();
+          if (choice === 'cancel') { status.textContent = ''; return; }
+          for (const [index, file] of selected.entries()) {
+            status.textContent = '正在上传 ' + (index + 1) + ' / ' + selected.length + '…';
+            if (!staged.has(file)) {
+              const result = await entryRequest('/api/upload?slot=' + encodeURIComponent(slot), {
+                method: 'POST', body: file,
+                headers: { 'Content-Type': file.type, 'X-WXW-Details': encodeURIComponent(JSON.stringify({ title: Array.from(file.name).slice(0, 60).join('') })) }
+              });
+              staged.set(file, result.id);
+            }
+            files.push(staged.get(file));
+          }
+          await postEntry('/api/portfolio-entries', {
+            slot, files, title: editableTitle, text: editableBody, published: choice === 'yes',
+            videoUrl: values.get('videoUrl'),
+            caseFields: Object.fromEntries(caseFields.map(node => [node.dataset.case, node.innerText.trim()]))
+          });
+          location.reload();
+        });
+      } else if (!role) {
+        const form = detailForm(page, '登录后编辑');
+        field(form, '访问或管理员密码', control('input', undefined, { name: 'password', type: 'password', autocomplete: 'current-password', required: '' }));
+        submitForm(form, '登录', async values => {
+          await postEntry('/api/login', { password: values.get('password') });
+          location.reload();
+        });
+      }
+    }
+    if (active?.dataset.title) document.title = active.dataset.title + ' · wxw';
+  }
+  function collectSiteBlocks() {
+    return pages.flatMap(page => {
+      const images = [...page.querySelectorAll('[data-site-image], img')].map((node, index) => ({
+        node, key: page.dataset.page + ':m' + index, kind: 'media'
+      }));
+      const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          if (!node.data.trim() || parent.closest('script, style, svg, button, [data-profile], [data-case], [data-site-image], [data-case-player], #access-link, #manage-link')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          if (page !== pages[0] && parent.closest('h1, .pending > p:last-child')) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const text = [];
+      while (walker.nextNode()) {
+        text.push({ node: walker.currentNode, key: page.dataset.page + ':t' + (text.length + (page === pages[0] ? 1000 : 0)), kind: 'text' });
+      }
+      return [...images, ...text];
+    });
+  }
+  function setupSiteBlocks(role, records) {
+    const byKey = new Map(records.map(record => [record.siteBlock, record]));
+    for (const { node, key, kind } of editableBlocks) {
+      if (!node.isConnected) continue;
+      const record = byKey.get(key);
+      if (kind === 'media') {
+        if (record) applyVisual(node, record);
+        if (role === 'admin') enableVisualEdit(node, key, record);
+      } else if (role === 'admin') {
+        enableTextEdit(node, key, record);
+      } else if (record) {
+        node.data = record.value;
+      }
+    }
+    if (role !== 'admin') return;
+    const toolbar = control('div', undefined, { class: 'site-edit-toggle' });
+    const toggle = control('button', '编辑页面', { type: 'button', 'aria-pressed': 'false' });
+    const logout = control('button', '退出编辑账号', { type: 'button' });
+    toolbar.append(toggle, logout);
+    document.body.prepend(toolbar);
+    toggle.onclick = () => {
+      const enabled = document.body.classList.toggle('site-editing');
+      toggle.textContent = enabled ? '返回浏览' : '编辑页面';
+      toggle.setAttribute('aria-pressed', String(enabled));
+      for (const editable of document.querySelectorAll('[data-direct-edit], .editable-content')) {
+        editable.contentEditable = enabled ? 'plaintext-only' : 'false';
+      }
+    };
+    logout.onclick = async () => {
+      await postEntry('/api/logout', {});
+      location.reload();
+    };
+    const current = document.querySelector('main:not([hidden])');
+    if (current) {
+      for (const editable of document.querySelectorAll('[data-direct-edit], .editable-content')) editable.contentEditable = 'false';
+    }
+  }
+  function enableTextEdit(node, key, record) {
+    const original = node.data;
+    const editable = control('span', record?.value ?? original, { 'data-direct-edit': '', 'aria-label': '页面文字' });
+    node.replaceWith(editable);
+    let saved = editable.textContent;
+    const save = control('button', '保存', { type: 'button', class: 'block-save' });
+    editable.after(save);
+    editable.onclick = event => {
+      if (document.body.classList.contains('site-editing') && editable.closest('a')) {
+        event.preventDefault();
+        editable.focus();
+      }
+    };
+    editable.closest('a')?.addEventListener('click', event => {
+      if (document.body.classList.contains('site-editing') && (event.target === editable || event.target === save)) {
+        event.preventDefault();
+      }
+    });
+    editable.oninput = () => editable.classList.toggle('dirty', editable.innerText !== saved);
+    save.onclick = async event => {
+      event.preventDefault();
+      const next = editable.innerText.trim();
+      const choice = await chooseVisibility();
+      if (choice === 'cancel') return;
+      save.disabled = true;
+      try {
+        await postEntry('/api/site-blocks', { key, kind: 'text', value: next, published: choice === 'yes' });
+        editable.textContent = saved = next;
+        editable.classList.remove('dirty');
+        save.textContent = '保存';
+        editable.title = choice === 'yes' ? '已保存 · 访客可见' : '已保存 · 仅自己可见';
+      } catch (error) {
+        save.textContent = error.message;
+      } finally {
+        save.disabled = false;
+      }
+    };
+  }
+  function applyVisual(node, record) {
+    const src = record.file ? '/media/' + record.file : record.value;
+    if (!src) return;
+    const label = node.getAttribute('aria-label') || node.textContent.trim() || '作品素材';
+    if (node.tagName === 'IMG') {
+      node.src = src;
+      return;
+    }
+    node.replaceChildren();
+    node.classList.add('site-visual');
+    const image = record.mime?.startsWith('image/') || /\.(jpe?g|png|webp|gif|avif)(?:[?#]|$)/i.test(src) ||
+      (!record.file && !/混剪|视频|成片/.test(label));
+    if (image) node.append(control('img', undefined, { src, alt: label, loading: 'lazy' }));
+    else if (record.file) node.append(control('video', undefined, { src, controls: '', playsinline: '', preload: 'metadata' }));
+    else renderVideoLink(new URL(src), node);
+  }
+  function enableVisualEdit(node, key, record) {
+    const button = control('button', '更换画面', { type: 'button', class: 'site-visual-edit' });
+    node.after(button);
+    button.onclick = async event => {
+      event.preventDefault();
+      const dialog = control('dialog', undefined, { class: 'visibility-dialog' });
+      const form = control('form');
+      const link = control('input', undefined, { name: 'link', type: 'url', placeholder: 'https://…', value: record?.value || '' });
+      const upload = control('input', undefined, { type: 'file', accept: 'image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime' });
+      field(form, '上传图片或视频', upload);
+      field(form, '或填写素材链接', link);
+      const cancel = control('button', '取消', { type: 'button' });
+      cancel.onclick = () => dialog.close();
+      form.append(cancel);
+      submitForm(form, '继续保存', async (values, status) => {
+        const attachment = upload.files[0];
+        const value = String(values.get('link') || '').trim();
+        if (attachment && value) throw new Error('请选择文件或填链接，保留一种即可');
+        if (attachment?.size > 200 * 1024 * 1024) throw new Error('单个文件最多 200 MB');
+        if (!attachment && !value && !record?.file) throw new Error('请选择文件或填写素材链接');
+        dialog.close();
+        const choice = await chooseVisibility();
+        if (choice === 'cancel') { dialog.remove(); return; }
+        try {
+          let file = value ? '' : record?.file || '';
+          if (attachment) {
+            const uploaded = await entryRequest('/api/upload?slot=site-media', {
+              method: 'POST', body: attachment,
+              headers: { 'Content-Type': attachment.type, 'X-WXW-Details': encodeURIComponent(JSON.stringify({ title: '页面素材' })) }
+            });
+            file = uploaded.id;
+          }
+          await postEntry('/api/site-blocks', { key, kind: 'media', value, file, published: choice === 'yes' });
+          location.reload();
+        } catch (error) {
+          dialog.showModal();
+          status.textContent = error.message;
+        }
+      });
+      dialog.append(control('h2', '更换画面'), form);
+      document.body.append(dialog);
+      dialog.addEventListener('close', () => {
+        if (!form.querySelector('[type=submit]').disabled) dialog.remove();
+      });
+      dialog.showModal();
+    };
+  }
+  const editableBlocks = collectSiteBlocks();
+  updatePortfolio().catch(error => console.error(error));
+}
+</script></body></html>
