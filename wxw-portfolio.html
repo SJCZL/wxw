@@ -226,6 +226,23 @@ body.at-top:not(.site-editing) .hero-actions .btn{flex:1 1 0}
 body.at-top:not(.site-editing) .hero-media{max-width:none;flex:0 1 auto;min-height:0}
 body.at-top:not(.site-editing) .hero-cover{aspect-ratio:auto;height:min(calc((100vw - 48px) / 1.6),30dvh)}
 }
+
+#about .about-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#about .about-stats>div{border:2px solid var(--ink);border-radius:16px;padding:16px 18px;background:var(--surface,#fff);box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;gap:2px}
+#about .about-stats b{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+#about .about-stats small{font-size:.5em;margin-left:2px;font-weight:700}
+#about .about-stats span{font-size:13px;color:#5E5A58}
+#about .about-block h3,#about .about-meta h3{margin:0 0 14px;font-family:var(--mono,ui-monospace,monospace);font-size:12px;letter-spacing:.12em;font-weight:700;color:#5E5A58}
+#about h4{margin:0 0 6px;font-size:17px;font-weight:800}
+#about .about-block p,#about .about-meta p{margin:0;font-size:15px;line-height:1.8;color:#3A3637}
+#about .about-strengths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#about .about-strengths>div{border-top:3px solid var(--ink);padding-top:12px}
+#about .about-timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+#about .about-timeline li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid #151314}
+#about .about-timeline li:last-child{border-bottom:1px solid #151314}
+#about .about-timeline time{font-family:var(--mono,ui-monospace,monospace);font-size:13px;padding-top:3px}
+#about .about-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:700px){#about .about-strengths,#about .about-meta{grid-template-columns:1fr}#about .about-timeline li{grid-template-columns:1fr;gap:6px}#about .about-stats{gap:8px}#about .about-stats>div{padding:12px;box-shadow:3px 3px 0 var(--ink)}}
 </style></head><body>
 <main data-page="home"><div style="background: #F5F4F1; color: #151314; font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; min-height: 100vh;">
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
@@ -361,8 +378,34 @@ body.at-top:not(.site-editing) .hero-cover{aspect-ratio:auto;height:min(calc((10
 <div data-site-image style="width: 120px; height: 120px; border-radius: 50%; background: #EDEBE8; display: flex; align-items: center; justify-content: center; color: #151314; font-size: 28px; font-weight: 800; letter-spacing: -.04em;">wxw</div>
 </div>
 <div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px;">
-<p style="margin: 0; font-size: 18px; line-height: 1.9; color: #151314;" data-profile="bio">我做广告视频剪辑，正在探索从后期走向内容策划。</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.9; color: #151314;" data-profile="bio">我是王晓婉，在上海做视频剪辑，三年里剪了 1000 多条短视频。现在主要做 AIGC 广告和品牌商单：拿到 brief 先拆调性和卖点，用 AI 生成镜头、修好画面，再和实拍素材一起剪、调色、包装，一个人从头跟到交付。</p>
 <div data-profile="experience" hidden></div>
+<div class="about-stats">
+<div><b>3<small>年</small></b><span>剪辑经验</span></div>
+<div><b>1000<small>+</small></b><span>条短视频</span></div>
+<div><b>10万<small>+</small></b><span>多条作品播放</span></div>
+</div>
+<div class="about-block">
+<h3>我擅长</h3>
+<div class="about-strengths">
+<div><h4>AIGC 全流程</h4><p>AI 生成 → 画面修复 → 精剪包装，独立交付商用级广告成片。</p></div>
+<div><h4>品牌商单</h4><p>服务过京东健康、CoCo都可、Shake Shack，能把握健康、茶饮、餐饮的品牌调性。</p></div>
+<div><h4>投放转化</h4><p>熟悉千川信息流，抓前 3 秒钩子和卖点表达，按完播率、互动率迭代。</p></div>
+</div>
+</div>
+<div class="about-block">
+<h3>经历</h3>
+<ol class="about-timeline">
+<li><time>2026.04 — 至今</time><div><h4>上海之内广告公司 · 视频剪辑</h4><p>负责京东健康、CoCo都可、Shake Shack 等品牌商单。按分镜用即梦、LibTV 生成镜头并保持角色一致，再与实拍混剪、统一调色和包装，按 brief 多版本迭代交付。</p></div></li>
+<li><time>2024.06 — 2026.03</time><div><h4>商丘辉垚信息咨询 · 视频剪辑</h4><p>企业宣传与口播视频从策划、拍摄到剪辑全程负责，多条播放破 10 万；同时做千川信息流素材，围绕钩子、节奏和卖点高频迭代，支撑日更投放。</p></div></li>
+<li><time>2023.08 — 2024.04</time><div><h4>河南旭达文化传媒 · 视频剪辑</h4><p>家居清洁类带货视频全流程剪辑，把清洁效果和使用场景剪得更有说服力，单日最高产出 6 条成片。</p></div></li>
+</ol>
+</div>
+<div class="about-meta">
+<div><h3>工具</h3><p>剪映（精通）· Premiere · After Effects · Photoshop</p><p>即梦 AI · LibTV · ChatGPT · Gemini</p></div>
+<div><h3>擅长领域</h3><p>AIGC 广告 · 品牌商单 · 千川信息流 · 口播 · 带货 · 企业宣传 · 产品实拍</p></div>
+<div><h3>教育</h3><p>长垣烹饪职业技术学院<br>计算机应用技术 · 大专 · 2021 — 2024</p></div>
+</div>
 </div>
 </section>
 
