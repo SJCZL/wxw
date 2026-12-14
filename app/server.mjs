@@ -22,7 +22,8 @@ let works;
 try { works = JSON.parse(await readFile(index, 'utf8')); }
 catch (error) { if (error.code !== 'ENOENT') throw error; works = []; }
 const adminPassword = process.env.WXW_ADMIN_PASSWORD;
-if (!adminPassword || adminPassword.length < 12) throw new Error('请通过 WXW_ADMIN_PASSWORD 设置至少 12 个字符的管理员密码。');
+const minimumPasswordLength = process.env.WXW_ALLOW_SHORT_ADMIN_PASSWORD === '1' ? 7 : 12;
+if (!adminPassword || adminPassword.length < minimumPasswordLength) throw new Error('管理员密码长度不符合当前部署设置。');
 const visitorPasswordPath = join(data, 'visitor-password');
 try {
   await writeFile(visitorPasswordPath, randomBytes(18).toString('base64url'), { flag: 'wx', mode: 0o600 });
