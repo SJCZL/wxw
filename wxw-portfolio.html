@@ -271,14 +271,34 @@ body.at-top:not(.site-editing) .hero-cover{aspect-ratio:auto;height:min(calc((10
 body:not(.site-editing) .case-page [data-site-image]:not(.site-visual){display:none!important}
 .case-page .keyframe{padding:0!important;overflow:hidden;background:#151314!important}.case-page .keyframe img{width:100%;height:100%;max-height:none;object-fit:cover;display:block}
 
-/* 去掉装饰特效：硬阴影、倾斜标签、粉色圆点、按压动效 */
-.btn,.btn:hover,.hero-cover,.work-entry>div:first-child,.live-entries a,#about [data-site-image],#about .about-stats>div,.reel-frame,.brand-shelf .case-link,.visibility-dialog{box-shadow:none!important}
-.btn:hover{transform:none!important}
-.hero-eyebrow{transform:none!important}
-#top .hello-heading::before{display:none!important}
-.hero-cover,.reel-frame,#about .about-stats>div{border-width:1px!important}
 #about .about-email{display:inline-block;margin-top:20px;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:.3em;overflow-wrap:anywhere}
 #about .about-email[hidden]{display:none}
+
+/* 动效 */
+@keyframes wxw-up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes wxw-pop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes wxw-float{0%,100%{transform:translate(0,0)}50%{transform:translate(.06em,-.08em)}}
+@keyframes wxw-tilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:no-preference){
+html.motion #top .hero-eyebrow{animation:wxw-up .6s cubic-bezier(.2,.7,.2,1) both,wxw-tilt 4s ease-in-out 1s infinite}
+html.motion #top .hello-heading{animation:wxw-up .7s cubic-bezier(.2,.7,.2,1) .08s both}
+html.motion #top .hello-heading::before{animation:wxw-pop .7s cubic-bezier(.3,1.4,.5,1) .5s both,wxw-float 5s ease-in-out 1.3s infinite}
+html.motion #top .hello-intro{animation:wxw-up .7s cubic-bezier(.2,.7,.2,1) .18s both}
+html.motion #top .hero-actions{animation:wxw-up .7s cubic-bezier(.2,.7,.2,1) .28s both}
+html.motion #top .hero-media{animation:wxw-up .8s cubic-bezier(.2,.7,.2,1) .36s both}
+html.motion body:not(.site-editing) .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),box-shadow .2s ease,background .2s ease}
+html.motion body:not(.site-editing) .reveal.in{opacity:1;transform:none}
+.hero-cover{transition:transform .25s ease,box-shadow .25s ease}
+.hero-cover:hover{transform:translate(-3px,-3px);box-shadow:13px 13px 0 var(--ink)}
+#about .about-stats>div{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+html.motion body:not(.site-editing) #about .about-stats>div.in:hover,#about .about-stats>div:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink);background:var(--accent-soft)}
+.reel-frame{transition:transform .2s ease,box-shadow .2s ease}
+.reel:hover .reel-frame{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+#about .about-strengths>div{transition:border-color .2s,opacity .7s,transform .7s}
+#about .about-strengths>div:hover{border-top-color:var(--accent)}
+#about .about-timeline li{transition:padding-left .2s ease,opacity .7s,transform .7s}
+#about .about-timeline li:hover{padding-left:8px}
+}
 </style></head><body>
 <main data-page="home"><div style="background: #F5F4F1; color: #151314; font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; min-height: 100vh;">
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
@@ -1341,4 +1361,47 @@ if (location.protocol !== 'file:') {
   const editableBlocks = collectSiteBlocks();
   updatePortfolio().catch(error => console.error(error));
 }
+
+;(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('motion');
+  const targets = [];
+  const add = (selector, step) => document.querySelectorAll(selector).forEach(group => {
+    [...group.children].forEach((node, index) => {
+      node.classList.add('reveal');
+      node.style.setProperty('--d', (index * step) + 's');
+      targets.push(node);
+    });
+  });
+  add('#about .about-stats', .1);
+  add('#about .about-strengths', .1);
+  add('#about .about-timeline', .08);
+  add('#about .about-meta', .08);
+  document.querySelectorAll('.brand-shelf, #contact h2').forEach(node => { node.classList.add('reveal'); targets.push(node); });
+  const count = box => {
+    const text = [...box.childNodes].find(node => node.nodeType === 3 && /\d/.test(node.data));
+    if (!text || text.wxwDone) return;
+    text.wxwDone = true;
+    const match = text.data.match(/^(\D*)(\d+)([\s\S]*)$/);
+    if (!match) return;
+    const end = Number(match[2]), start = performance.now(), time = 1100;
+    const tick = now => {
+      const k = Math.min(1, (now - start) / time), eased = 1 - Math.pow(1 - k, 3);
+      text.data = match[1] + Math.round(end * eased) + match[3];
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    text.data = match[1] + '0' + match[3];
+    requestAnimationFrame(tick);
+  };
+  const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('in');
+    if (entry.target.parentElement?.classList.contains('about-stats')) {
+      const number = entry.target.querySelector('b');
+      if (number) count(number);
+    }
+    seen.unobserve(entry.target);
+  }), { threshold: .15 });
+  targets.forEach(node => seen.observe(node));
+})();
 </script></body></html>
