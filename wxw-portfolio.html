@@ -210,6 +210,22 @@ main[data-page=home] footer{border-top:2px solid var(--ink)!important}
 @media(max-width:860px){#top.intro{grid-template-columns:1fr;min-height:0}}
 @media(max-width:700px){.home-header nav{overflow-x:auto;flex-wrap:nowrap!important;justify-content:flex-start;scrollbar-width:none}.home-header nav::-webkit-scrollbar{display:none}.home-header nav a{flex:none}}
 @media(max-width:540px){#top.intro{padding:2.5rem 0 3rem!important}#top .hello-heading{font-size:clamp(5rem,30vw,7.5rem)!important}.hero-actions .btn{flex:1 1 100%}.hero-cover{box-shadow:6px 6px 0 var(--ink)}}
+
+main[data-page=home] footer:not(:has(a:not([hidden]))){display:none!important}
+body.at-top:not(.site-editing) main[data-page=home]>div{height:100vh;height:100dvh;min-height:0!important;display:flex;flex-direction:column;overflow:hidden}
+body.at-top:not(.site-editing) main[data-page=home]>div>div{flex:1;min-height:0;width:100%;box-sizing:border-box;display:flex;flex-direction:column}
+body.at-top:not(.site-editing) #top.intro{flex:1;min-height:0!important;margin:0;padding:clamp(1rem,5vh,4rem) 0!important}
+body.at-top:not(.site-editing) .hero-copy{gap:clamp(.6rem,2.4vh,1.4rem)}
+body.at-top:not(.site-editing) #top .hello-heading{font-size:clamp(3.5rem,min(16vw,22vh),13rem)}
+body.at-top:not(.site-editing) .hero-media{width:100%;max-width:calc((100dvh - 15rem) * 1.6);justify-self:end}
+@media(max-width:860px){
+body.at-top:not(.site-editing) #top.intro{display:flex!important;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(1rem,3.5vh,2rem);padding:clamp(.75rem,3vh,2rem) 0!important}
+body.at-top:not(.site-editing) #top .hello-heading{font-size:clamp(3.5rem,min(30vw,12vh),7.5rem)!important}
+body.at-top:not(.site-editing) #top .hello-intro{line-height:1.7}
+body.at-top:not(.site-editing) .hero-actions .btn{flex:1 1 0}
+body.at-top:not(.site-editing) .hero-media{max-width:none;flex:0 1 auto;min-height:0}
+body.at-top:not(.site-editing) .hero-cover{aspect-ratio:auto;height:min(calc((100vw - 48px) / 1.6),30dvh)}
+}
 </style></head><body>
 <main data-page="home"><div style="background: #F5F4F1; color: #151314; font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; min-height: 100vh;">
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
@@ -361,7 +377,6 @@ main[data-page=home] footer{border-top:2px solid var(--ink)!important}
 </section>
 
 <footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 24px 0 40px; font-size: 13px; color: #5E5A58; border-top: 1px solid #151314;">
-<span>© 2026 wxw · 本站内容由我亲自挑选发布</span>
 <a id="manage-link" href="/admin" hidden>管理员登录</a>
 </footer>
 
@@ -540,6 +555,7 @@ function navigate() {
   const target = pages.find(page => page.dataset.page === key && !key.startsWith('notes/')) || pages[0];
   const sectionKey = key === 'contact' ? 'about' : sectionIds.includes(key) ? key : 'top';
   for (const page of pages) page.hidden = page !== target;
+  document.body.classList.toggle('at-top', target === pages[0] && sectionKey === 'top');
   for (const id of sectionIds) {
     document.getElementById(id).hidden = id !== sectionKey && !(id === 'contact' && sectionKey === 'about');
   }
