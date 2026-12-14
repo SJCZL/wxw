@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>wxw · 剪辑作品集</title><meta name="description" content="wxw 的剪辑作品集：在上海做 AIGC 视频剪辑，主要剪品牌商单和投放广告。"><meta name="theme-color" content="#F5F4F1"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:title" content="wxw · 剪辑作品集"><meta property="og:description" content="商业、品牌宣传视频剪辑作品。"><meta property="og:url" content="https://wxw.shuoshuowang.vip/portfolio"><meta property="og:image" content="https://wxw.shuoshuowang.vip/favicon-192.png"><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>wxw · AIGC 视频剪辑</title><meta name="description" content="wxw 的剪辑作品集：在上海做 AIGC 视频剪辑，主要剪品牌商单和投放广告。"><meta name="theme-color" content="#F5F4F1"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:title" content="wxw · AIGC 视频剪辑"><meta property="og:description" content="商业、品牌宣传视频剪辑作品。"><meta property="og:url" content="https://wxw.shuoshuowang.vip/portfolio"><meta property="og:image" content="https://wxw.shuoshuowang.vip/favicon-192.png"><style>
 :root{color-scheme:light;--paper:#F5F4F1;--yellow:#EDEBE8;--blue:#EDEBE8;--brown:#151314;--ink:#151314;--red:#151314;--decision-grid:150px minmax(0,1fr)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,"PingFang SC",sans-serif}
@@ -609,8 +609,8 @@ function navigate() {
   document.title = target.dataset.title
     ? target.dataset.title + ' · wxw'
     : sectionKey === 'top'
-      ? 'wxw · 剪辑作品集'
-      : (navigation.find(link => link.hash === '#' + sectionKey)?.textContent.trim() || '首页') + ' · wxw 剪辑作品集';
+      ? 'wxw · AIGC 视频剪辑'
+      : (navigation.find(link => link.hash === '#' + sectionKey)?.textContent.trim() || '首页') + ' · wxw AIGC 视频剪辑';
   if (target !== active || key) {
     window.scrollTo(0, 0);
     const section = target === pages[0] ? document.getElementById(sectionKey) : target;
