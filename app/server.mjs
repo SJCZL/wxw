@@ -53,7 +53,8 @@ setInterval(() => {
   for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key);
 }, 60_000).unref();
 
-const slots = new Set(['work/advert', 'work/shorts', 'work/rethink', 'notes/opening', 'notes/coffee', 'notes/editing']);
+const caseSlots = new Set(['work/advert', 'work/coco', 'work/shakeshack', 'work/jdh', 'work/shengdu']);
+const slots = new Set([...caseSlots, 'work/shorts', 'work/rethink', 'notes/opening', 'notes/coffee', 'notes/editing']);
 const types = {
   'image/jpeg': '图片', 'image/png': '图片', 'image/webp': '图片', 'image/gif': '图片',
   'video/mp4': '视频', 'video/webm': '视频', 'video/quicktime': '视频',
@@ -112,9 +113,12 @@ const showcaseTypes = { mp4: 'video/mp4', jpg: 'image/jpeg' };
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 async function renderShowcase() {
   let brands;
-  try { brands = JSON.parse(await readFile(join(data, 'showcase.json'), 'utf8')); } catch { return ''; }
-  return brands.map((brand, index) => {
-    const reels = brand.items.map(item => {
+  try { brands = JSON.parse(await readFile(join(data, 'showcase.json'), 'utf8')); } catch { return []; }
+  return brands;
+}
+function reelsHtml(brand) {
+  {
+    return brand.items.map(item => {
       const title = escapeHtml(item.title || '');
       if (/^\d{15,21}$/.test(item.douyin || '')) {
         return `<figure class="reel dy"><div class="reel-frame"><iframe src="https://open.douyin.com/player/video?vid=${item.douyin}&amp;autoplay=0" title="${title}" loading="lazy" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe></div><figcaption>${title}</figcaption></figure>`;
@@ -125,8 +129,48 @@ async function renderShowcase() {
       }
       return '';
     }).join('');
-    return `<article class="brand-shelf"><header><span class="no">${String(index + 1).padStart(2, '0')}</span><h3>${escapeHtml(brand.brand)}</h3><p>${escapeHtml(brand.meta || '')} · ${brand.items.length} 条</p></header><div class="reel-row">${reels}</div></article>`;
+  }
+}
+const caseSlug = brand => /^[a-z]+$/.test(brand.slug || '') && caseSlots.has('work/' + brand.slug) ? brand.slug : '';
+function shelvesHtml(brands) {
+  return brands.map((brand, index) => {
+    const slug = caseSlug(brand);
+    const link = slug ? `<a class="case-link" href="#work/${slug}" hidden>看拆解 →</a>` : '';
+    const summary = brand.summary ? `<p class="shelf-summary">${escapeHtml(brand.summary)}</p>` : '';
+    return `<article class="brand-shelf"><header><span class="no">${String(index + 1).padStart(2, '0')}</span><h3>${escapeHtml(brand.brand)}</h3><p>${escapeHtml(brand.meta || '')} · ${brand.items.length} 条</p>${link}</header>${summary}<div class="reel-row">${reelsHtml(brand)}</div></article>`;
   }).join('');
+}
+function casesHtml(brands) {
+  const start = portfolio.indexOf('<main data-page="work/advert"');
+  const template = portfolio.slice(start, portfolio.indexOf('</main>', start) + 7);
+  const cased = brands.filter(caseSlug);
+  return cased.map((brand, index) => {
+    const no = String(index + 1).padStart(2, '0'), total = String(cased.length).padStart(2, '0');
+    const next = cased[index + 1];
+    const platform = (brand.meta || '').split('·').pop().trim();
+    const swaps = [
+      ['<main data-page="work/advert" data-title="[品牌] [产品] 广告片"', `<main data-page="work/${caseSlug(brand)}" data-title="${escapeHtml(brand.brand)}" class="case-page"`],
+      ['>CLIP 01 / 03<', `>CASE ${no} / ${total}<`],
+      ['>CLIP 01 · 广告视频<', `>CASE ${no} · ${escapeHtml(brand.meta || '')}<`],
+      ['>[品牌] [产品] 广告片</h1>', `>${escapeHtml(brand.brand)}</h1>`],
+      ['>[品牌名]<', `>${escapeHtml(brand.brand)}<`],
+      ['>时长<', '>数量<'],
+      ['>00:00:30:00<', `>${brand.items.length} 条<`],
+      ['>[抖音 / 电梯屏]<', `>${escapeHtml(platform)}<`],
+      ['>2025<', `>${escapeHtml(brand.year || '')}<`],
+      ['>[X] 人<', '><'],
+      ['class="case-player">视频待添加</div>', `class="case-player"><div class="reel-row">${reelsHtml(brand)}</div></div>`],
+      ['href="#work/shorts"', `href="#work${next ? '/' + caseSlug(next) : ''}"`],
+      ['>NEXT · CLIP 02<', next ? `>NEXT · CASE ${String(index + 2).padStart(2, '0')}<` : '>BACK<'],
+      ['>[品牌] 信息流短视频系列 →<', next ? `>${escapeHtml(next.brand)} →<` : '>回到作品集 →<'],
+    ];
+    let html = template;
+    for (const [from, to] of swaps) {
+      if (!html.includes(from)) throw new Error('案例模板缺少 ' + from);
+      html = html.replace(from, to);
+    }
+    return html;
+  }).join('\n');
 }
 const coverCache = new Map();
 async function videoCover(links) {
@@ -189,7 +233,8 @@ const server = http.createServer({ maxHeaderSize: 64 * 1024 }, async (req, res) 
     if (req.method === 'GET' && path === '/portfolio') {
       res.setHeader('Content-Security-Policy', res.getHeader('Content-Security-Policy').replace("'self'; style-src", `'self' 'sha256-${portfolioHash}'; style-src`));
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(portfolio.replace('<!--showcase-->', await renderShowcase()));
+      const brands = await renderShowcase() || [];
+      return res.end(portfolio.replace('<!--showcase-->', shelvesHtml(brands)).replace('<!--cases-->', casesHtml(brands)));
     }
     const icon = req.method === 'GET' && icons.get(path === '/favicon.ico' ? '/favicon-32.png' : path);
     if (icon) {
@@ -382,7 +427,7 @@ const server = http.createServer({ maxHeaderSize: 64 * 1024 }, async (req, res) 
       const videoUrl = await videoLinks(value.videoUrl, 6);
       const cover = await videoCover(videoUrl);
       const caseFields = {};
-      if (value.slot === 'work/advert') {
+      if (caseSlots.has(value.slot)) {
         for (const [key, content] of Object.entries(value.caseFields ?? {})) {
           if (!/^(brand|duration|placement|year|team|role[1-4]|decision[1-3]|time[1-3]|script[1-3][1-4]|review)$/.test(key) || typeof content !== 'string') continue;
           if (content.length > 4000) throw fail(400, '案例字段最多 4000 字');
