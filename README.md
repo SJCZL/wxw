@@ -10,4 +10,4 @@
 
 作品页按品牌分组展示，内容来自数据目录下的 `showcase.json`（默认 `~/.local/share/wxw/showcase.json`），修改后刷新页面即生效，无需重启。每个品牌是 `{ brand, meta, items }`，每条视频是抖音 `{ douyin: "视频 ID", title }`，或本地文件 `{ file: "名称", ratio: 宽/高, title }`（对应数据目录 `showcase/名称.mp4` 和封面 `showcase/名称.jpg`）。
 
-每个品牌可选填 `slug`（coco / shakeshack / jdh / shengdu）、`year`、`summary`。有 `slug` 的品牌会自动生成一页拆解（沿用原来的案例模板：我负责的部分、剪辑决策表、脚本与素材、如果重做一次），管理员登录后在该页点“编辑页面”填写；拆解填了内容后，作品集里该品牌的“看拆解 →”才会对访客显示，没填的部分访客看不到。
+每个品牌可选填 `slug`（coco / shakeshack / jdh / shengdu）、`year`、`summary`。有 `slug` 的品牌会自动生成一页拆解（沿用原来的案例模板：我负责的部分、剪辑决策表、脚本与素材、如果重做一次），管理员登录后在该页点“编辑页面”填写；作品集里每个品牌都有“看完整拆解 →”入口。

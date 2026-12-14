@@ -135,7 +135,7 @@ const caseSlug = brand => /^[a-z]+$/.test(brand.slug || '') && caseSlots.has('wo
 function shelvesHtml(brands) {
   return brands.map((brand, index) => {
     const slug = caseSlug(brand);
-    const link = slug ? `<a class="case-link" href="#work/${slug}" hidden>看拆解 →</a>` : '';
+    const link = slug ? `<a class="case-link" href="#work/${slug}">看完整拆解 →</a>` : '';
     const summary = brand.summary ? `<p class="shelf-summary">${escapeHtml(brand.summary)}</p>` : '';
     return `<article class="brand-shelf"><header><span class="no">${String(index + 1).padStart(2, '0')}</span><h3>${escapeHtml(brand.brand)}</h3><p>${escapeHtml(brand.meta || '')} · ${brand.items.length} 条</p>${link}</header>${summary}<div class="reel-row">${reelsHtml(brand)}</div></article>`;
   }).join('');
