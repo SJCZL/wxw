@@ -243,6 +243,21 @@ body.at-top:not(.site-editing) .hero-cover{aspect-ratio:auto;height:min(calc((10
 #about .about-timeline time{font-family:var(--mono,ui-monospace,monospace);font-size:13px;padding-top:3px}
 #about .about-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:700px){#about .about-strengths,#about .about-meta{grid-template-columns:1fr}#about .about-timeline li{grid-template-columns:1fr;gap:6px}#about .about-stats{gap:8px}#about .about-stats>div{padding:12px;box-shadow:3px 3px 0 var(--ink)}}
+
+.showcase{display:flex;flex-direction:column;gap:64px}
+.brand-shelf{display:flex;flex-direction:column;gap:22px}
+.brand-shelf>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.brand-shelf .no{font-family:var(--mono,ui-monospace,monospace);font-size:13px}
+.brand-shelf h3{margin:0;font-size:clamp(24px,3vw,30px);font-weight:800;letter-spacing:-.02em}
+.brand-shelf header p{margin:0;font-size:14px;color:#5E5A58}
+.reel-row{--h:440;display:flex;gap:22px;overflow-x:auto;padding:2px 8px 10px 0;scroll-snap-type:x mandatory;scrollbar-width:none}
+.reel-row::-webkit-scrollbar{display:none}
+.reel{--r:.48214;margin:0;flex:none;display:flex;flex-direction:column;gap:10px;scroll-snap-align:start;width:calc(var(--h) * var(--r) * 1px + 4px)}
+.reel-frame{position:relative;box-sizing:content-box;height:calc(var(--h) * 1px);border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#151314;box-shadow:5px 5px 0 var(--ink)}
+.reel.dy .reel-frame iframe{position:absolute;top:0;left:0;width:324px;height:720px;max-width:none;border:0;transform:scale(calc(var(--h) / 672));transform-origin:top left}
+.reel video{display:block;width:100%;height:100%;object-fit:cover;background:#151314}
+.reel figcaption{font-size:14px;line-height:1.5;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:700px){.showcase{gap:48px}.reel-row{--h:400;gap:14px;margin-right:-24px;padding-right:24px}.reel-frame{box-shadow:3px 3px 0 var(--ink)}}
 </style></head><body>
 <main data-page="home"><div style="background: #F5F4F1; color: #151314; font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; min-height: 100vh;">
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
@@ -288,36 +303,7 @@ body.at-top:not(.site-editing) .hero-cover{aspect-ratio:auto;height:min(calc((10
 </div>
 </div>
 
-<a href="#work/advert" class="entry work-entry" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding-bottom: 48px; border-bottom: 1px solid #151314;">
-<div data-site-image style="flex: 1 1 560px; min-width: 0; aspect-ratio: 16 / 9; background: #EDEBE8; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #5E5A58; font-size: 14px;">[封面帧 · 16:9]</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #5E5A58;">CLIP 01 · 00:00:30:00 · 2025</div>
-<h3 style="margin: 0; font-size: 28px; line-height: 1.35; font-weight: 700;">[品牌] [产品] 广告片</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #151314;">一句话写出这支片子里你做的关键判断，比如为什么把产品镜头提前、为什么砍掉某段口播。[待填写]</p>
-<div style="display: flex; flex-wrap: wrap; gap: 6px;">
-<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #151314; color: #5E5A58; border-radius: 3px;">策划</span>
-<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #151314; color: #5E5A58; border-radius: 3px;">拍摄</span>
-<span style="padding: 4px 10px; font-size: 12px; background: #151314; color: #F5F4F1; border-radius: 3px;">剪辑</span>
-<span style="padding: 4px 10px; font-size: 12px; background: #151314; color: #F5F4F1; border-radius: 3px;">调色</span>
-<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #151314; color: #5E5A58; border-radius: 3px;">包装</span>
-</div>
-<span style="font-size: 14px; color: #151314;">看完整案例 →</span>
-</div>
-</a>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; padding-top: 48px;">
-<a href="#work/shorts" class="entry work-entry" style="display: flex; flex-direction: column; gap: 14px;">
-<div data-site-image style="aspect-ratio: 16 / 9; background: #EDEBE8; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #5E5A58; font-size: 14px;">[封面帧]</div>
-<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #5E5A58;">CLIP 02 · 00:00:15:00 · 2025</div>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700;">[品牌] 信息流短视频系列</h3>
-<div style="display: flex; flex-wrap: wrap; gap: 6px;">
-<span style="padding: 4px 10px; font-size: 12px; background: #151314; color: #F5F4F1; border-radius: 3px;">剪辑</span>
-<span style="padding: 4px 10px; font-size: 12px; background: #151314; color: #F5F4F1; border-radius: 3px;">包装</span>
-<span style="padding: 4px 10px; font-size: 12px; border: 1px solid #151314; color: #5E5A58; border-radius: 3px;">拍摄</span>
-</div>
-</a>
-
-</div>
+<div class="showcase"><!--showcase--></div>
 <p class="empty-state" hidden>作品正在整理中，很快上线。</p>
 </section>
 
@@ -637,7 +623,7 @@ const swipeSurface = pages[0];
 function canSwipe(target, trackpad = false) {
   if (active !== swipeSurface || document.body.classList.contains('site-editing') ||
       document.querySelector('dialog[open]')) return false;
-  if (!(target instanceof Element) || target.closest('video, iframe, input, textarea, select, [contenteditable=true], [contenteditable=plaintext-only]') ||
+  if (!(target instanceof Element) || target.closest('.reel-row, video, iframe, input, textarea, select, [contenteditable=true], [contenteditable=plaintext-only]') ||
       (!trackpad && target.closest('nav, button'))) return false;
   for (let node = target; node && node !== swipeSurface; node = node.parentElement) {
     if (node.scrollWidth > node.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(node).overflowX)) return false;
@@ -800,7 +786,7 @@ if (location.protocol !== 'file:') {
     const live = { work: published.some(work => work.type !== '日常想法'), projects: false, notes: published.some(work => work.type === '日常想法') };
     for (const id of ['work', 'projects', 'notes']) {
       const section = document.getElementById(id);
-      if (live[id] || section.querySelector('a.entry:not([data-empty])')) continue;
+      if (live[id] || section.querySelector('a.entry:not([data-empty]), .brand-shelf')) continue;
       for (const button of section.querySelectorAll('button')) button.parentElement.hidden = true;
       section.querySelector('.empty-state').hidden = false;
     }

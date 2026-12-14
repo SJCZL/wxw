@@ -5,3 +5,7 @@
 线上地址为 https://wxw.shuoshuowang.vip/portfolio ，管理员入口为 https://wxw.shuoshuowang.vip/admin 。本机调试时首页为 `http://127.0.0.1:4173/portfolio`。访客可以免登录浏览已发布内容。管理员可以在页面上编辑文字、替换媒体、发布作品和文章。
 
 `WXW_DATA` 可指定持久化目录，默认使用 `app/.wxw-data`。请将草稿、上传文件及密码存放在版本库之外。可用 `PORT` 指定端口，默认 4173。服务监听回环地址。对外提供访问时，可通过 HTTPS 反向代理，并设置 `WXW_SECURE_COOKIE=1`。
+
+## 作品区（按品牌）
+
+作品页按品牌分组展示，内容来自数据目录下的 `showcase.json`（默认 `~/.local/share/wxw/showcase.json`），修改后刷新页面即生效，无需重启。每个品牌是 `{ brand, meta, items }`，每条视频是抖音 `{ douyin: "视频 ID", title }`，或本地文件 `{ file: "名称", ratio: 宽/高, title }`（对应数据目录 `showcase/名称.mp4` 和封面 `showcase/名称.jpg`）。

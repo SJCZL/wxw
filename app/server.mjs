@@ -107,6 +107,27 @@ async function videoLinks(raw, limit) {
 }
 const icons = new Map(await Promise.all(['favicon-32.png', 'favicon-192.png', 'apple-touch-icon.png']
   .map(async name => ['/' + name, await readFile(new URL('./assets/' + name, import.meta.url))])));
+const showcaseDir = join(data, 'showcase');
+const showcaseTypes = { mp4: 'video/mp4', jpg: 'image/jpeg' };
+const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+async function renderShowcase() {
+  let brands;
+  try { brands = JSON.parse(await readFile(join(data, 'showcase.json'), 'utf8')); } catch { return ''; }
+  return brands.map((brand, index) => {
+    const reels = brand.items.map(item => {
+      const title = escapeHtml(item.title || '');
+      if (/^\d{15,21}$/.test(item.douyin || '')) {
+        return `<figure class="reel dy"><div class="reel-frame"><iframe src="https://open.douyin.com/player/video?vid=${item.douyin}&amp;autoplay=0" title="${title}" loading="lazy" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe></div><figcaption>${title}</figcaption></figure>`;
+      }
+      if (/^[a-z0-9-]+$/.test(item.file || '')) {
+        const ratio = Number(item.ratio) > 0 ? Number(item.ratio) : 0.5625;
+        return `<figure class="reel" style="--r:${ratio}"><div class="reel-frame"><video src="/showcase/${item.file}.mp4" poster="/showcase/${item.file}.jpg" controls playsinline preload="none" title="${title}"></video></div><figcaption>${title}</figcaption></figure>`;
+      }
+      return '';
+    }).join('');
+    return `<article class="brand-shelf"><header><span class="no">${String(index + 1).padStart(2, '0')}</span><h3>${escapeHtml(brand.brand)}</h3><p>${escapeHtml(brand.meta || '')} · ${brand.items.length} 条</p></header><div class="reel-row">${reels}</div></article>`;
+  }).join('');
+}
 const coverCache = new Map();
 async function videoCover(links) {
   for (const link of String(links || '').split('\n')) {
@@ -168,12 +189,31 @@ const server = http.createServer({ maxHeaderSize: 64 * 1024 }, async (req, res) 
     if (req.method === 'GET' && path === '/portfolio') {
       res.setHeader('Content-Security-Policy', res.getHeader('Content-Security-Policy').replace("'self'; style-src", `'self' 'sha256-${portfolioHash}'; style-src`));
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(portfolio);
+      return res.end(portfolio.replace('<!--showcase-->', await renderShowcase()));
     }
     const icon = req.method === 'GET' && icons.get(path === '/favicon.ico' ? '/favicon-32.png' : path);
     if (icon) {
       res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=604800' });
       return res.end(icon);
+    }
+    const showcaseFile = /^\/showcase\/([a-z0-9-]+)\.(mp4|jpg)$/.exec(path);
+    if (showcaseFile && ['GET', 'HEAD'].includes(req.method)) {
+      const file = join(showcaseDir, showcaseFile[1] + '.' + showcaseFile[2]);
+      const size = await stat(file).then(info => info.size, () => { throw fail(404, '找不到文件'); });
+      const match = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+      let start = 0, end = size - 1;
+      if (match && (match[1] || match[2])) {
+        if (match[1]) { start = Number(match[1]); if (match[2]) end = Math.min(end, Number(match[2])); }
+        else start = Math.max(0, size - Number(match[2]));
+        if (start >= size || start > end) { res.setHeader('Content-Range', `bytes */${size}`); return json(res, 416, { error: '文件范围无效' }); }
+        res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
+      }
+      res.writeHead(match && (match[1] || match[2]) ? 206 : 200, {
+        'Content-Type': showcaseTypes[showcaseFile[2]], 'Content-Length': end - start + 1,
+        'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400'
+      });
+      if (req.method === 'HEAD') return res.end();
+      return await pipeline(createReadStream(file, { start, end }), res);
     }
     const biliCover = /^\/cover\/bilibili\/(BV[0-9A-Za-z]{10})$/.exec(path);
     if (biliCover && req.method === 'GET') {
