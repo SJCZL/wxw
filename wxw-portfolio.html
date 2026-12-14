@@ -73,6 +73,13 @@ button:disabled{cursor:default}
 .entry.douyin-card{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:40px!important}
 .douyin-card>.card-text{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .entry .entry-cover.douyin-strip{position:relative}
+.bili-facade{position:relative;width:100%;aspect-ratio:16/9;background:#151314;cursor:pointer;overflow:hidden;display:block}
+.hero-cover .bili-facade,.entry-cover .bili-facade{height:100%;aspect-ratio:auto}
+.bili-facade img{width:100%;height:100%;object-fit:cover;display:block}
+.bili-facade iframe{width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;border:0;display:block}
+.bili-facade .play-big{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:rgba(21,19,20,.78);color:#F5F4F1;font-size:28px;display:grid;place-items:center;padding-left:6px;box-sizing:border-box;transition:transform .15s}
+.bili-facade:hover .play-big{transform:scale(1.08)}
+.bili-facade:hover .play-badge{background:#151314}
 .dy-clip{position:absolute;top:0;left:50%;width:324px;height:672px;overflow:hidden;transform:translateX(-50%) scale(var(--s,.56));transform-origin:top center}
 .dy-clip-static{width:324px;height:672px;max-width:100%;overflow:hidden;margin:0 auto;border-radius:10px;background:#151314}
 .dy-clip iframe,.dy-clip-static iframe,.case-player .dy-clip-static iframe,.saved-entry .dy-clip-static iframe,.video-cell .dy-clip-static iframe,.site-visual .dy-clip-static iframe{width:324px!important;height:720px!important;max-height:none!important;max-width:none!important;aspect-ratio:auto!important;border:0;display:block;margin:0}
@@ -857,13 +864,32 @@ if (location.protocol !== 'file:') {
     const host = url.hostname.replace(/^(www|m)\./, '');
     if (host === 'bilibili.com') {
       const bvid = /^\/video\/(BV[0-9A-Za-z]{10})(?:\/|$)/.exec(url.pathname)?.[1];
-      if (bvid) return { site: 'B 站', vertical: false, src: 'https://player.bilibili.com/player.html?bvid=' + bvid + '&autoplay=0' };
+      if (bvid) return { site: 'B 站', vertical: false, bvid, src: 'https://player.bilibili.com/player.html?bvid=' + bvid + '&autoplay=0' };
     }
     if (host === 'douyin.com' || host === 'iesdouyin.com') {
       const vid = /^\/(?:video|share\/video)\/(\d{15,21})(?:\/|$)/.exec(url.pathname)?.[1];
       if (vid) return { site: '抖音', vertical: true, src: 'https://open.douyin.com/player/video?vid=' + vid + '&autoplay=0' };
     }
     return null;
+  }
+  const sandboxed = 'allow-scripts allow-same-origin allow-presentation';
+  function biliFacade(bvid, cover, badge) {
+    const box = control('div', undefined, { class: 'bili-facade', role: 'button', tabindex: '0', 'aria-label': '播放视频' });
+    box.append(control('img', undefined, { src: cover, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }),
+      badge ? control('span', '▶ 播放', { class: 'play-badge' }) : control('span', '▶', { class: 'play-big' }));
+    const start = event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (box.classList.contains('playing')) return;
+      box.classList.add('playing');
+      box.replaceChildren(control('iframe', undefined, {
+        src: 'https://player.bilibili.com/player.html?bvid=' + bvid + '&autoplay=1', title: 'B 站视频',
+        allow: 'autoplay; fullscreen; encrypted-media', allowfullscreen: '', referrerpolicy: 'no-referrer', sandbox: sandboxed
+      }));
+    };
+    box.addEventListener('click', start);
+    box.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') start(event); });
+    return box;
   }
   function renderVideoLinks(value, container) {
     const urls = String(value || '').split(/\s+/).filter(item => URL.canParse(item)).map(item => new URL(item));
@@ -879,6 +905,10 @@ if (location.protocol !== 'file:') {
   function renderVideoLink(url, container) {
     const embed = videoEmbed(url);
     const link = control('a', embed ? '在' + embed.site + '打开' : '打开视频链接', { href: url.href, target: '_blank', rel: 'noopener noreferrer' });
+    if (embed && !embed.vertical) {
+      container.append(biliFacade(embed.bvid, '/cover/bilibili/' + embed.bvid), link);
+      return;
+    }
     if (embed) {
       const frame = control('iframe', undefined, {
         src: embed.src, title: embed.site + '视频', loading: 'lazy', allowfullscreen: '',
@@ -886,6 +916,7 @@ if (location.protocol !== 'file:') {
       });
       if (embed.vertical) {
         frame.setAttribute('scrolling', 'no');
+        frame.setAttribute('sandbox', sandboxed);
         const clip = control('div', undefined, { class: 'dy-clip-static' });
         clip.append(frame);
         container.append(clip);
@@ -930,7 +961,12 @@ if (location.protocol !== 'file:') {
         const cardCover = link?.querySelector('[data-site-image]');
         const douyinIds = (entry.videoUrl || '').split('\n')
           .map(item => /^https:\/\/www\.douyin\.com\/video\/(\d{15,21})$/.exec(item)?.[1]).filter(Boolean);
-        if (cardCover && entry.cover) {
+        const cardBvid = (entry.videoUrl || '').split('\n')
+          .map(item => /^https:\/\/www\.bilibili\.com\/video\/(BV[0-9A-Za-z]{10})$/.exec(item)?.[1]).find(Boolean);
+        if (cardCover && cardBvid) {
+          cardCover.replaceChildren(biliFacade(cardBvid, entry.cover || '/cover/bilibili/' + cardBvid, true));
+          cardCover.classList.add('entry-cover');
+        } else if (cardCover && entry.cover) {
           cardCover.replaceChildren(control('img', undefined, { src: entry.cover, alt: entry.title, loading: 'lazy', referrerpolicy: 'no-referrer' }),
             control('span', '▶ 播放', { class: 'play-badge' }));
           cardCover.classList.add('entry-cover');
@@ -938,7 +974,7 @@ if (location.protocol !== 'file:') {
           const clip = control('div', undefined, { class: 'dy-clip' });
           clip.append(control('iframe', undefined, {
             src: 'https://open.douyin.com/player/video?vid=' + douyinIds[0] + '&autoplay=0', title: '抖音视频',
-            allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin', scrolling: 'no'
+            allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin', scrolling: 'no', sandbox: sandboxed
           }));
           cardCover.replaceChildren(clip);
           const fit = () => clip.style.setProperty('--s', String(cardCover.clientHeight / 672));

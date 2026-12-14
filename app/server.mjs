@@ -105,6 +105,7 @@ async function videoLinks(raw, limit) {
   }
   return [...new Set(result)].join('\n');
 }
+const coverCache = new Map();
 async function videoCover(links) {
   for (const link of String(links || '').split('\n')) {
     const bvid = /^https:\/\/www\.bilibili\.com\/video\/(BV[0-9A-Za-z]{10})$/.exec(link)?.[1];
@@ -166,6 +167,14 @@ const server = http.createServer({ maxHeaderSize: 64 * 1024 }, async (req, res) 
       res.setHeader('Content-Security-Policy', res.getHeader('Content-Security-Policy').replace("'self'; style-src", `'self' 'sha256-${portfolioHash}'; style-src`));
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       return res.end(portfolio);
+    }
+    const biliCover = /^\/cover\/bilibili\/(BV[0-9A-Za-z]{10})$/.exec(path);
+    if (biliCover && req.method === 'GET') {
+      if (!coverCache.has(biliCover[1])) coverCache.set(biliCover[1], await videoCover('https://www.bilibili.com/video/' + biliCover[1]));
+      const pic = coverCache.get(biliCover[1]);
+      if (!pic) { coverCache.delete(biliCover[1]); throw fail(404, '找不到封面'); }
+      res.writeHead(302, { Location: pic, 'Cache-Control': 'public, max-age=86400' });
+      return res.end();
     }
     if (req.method === 'GET' && path === '/' && !url.searchParams.has('work')) {
       res.writeHead(302, { Location: '/portfolio' });
