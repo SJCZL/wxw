@@ -105,6 +105,8 @@ async function videoLinks(raw, limit) {
   }
   return [...new Set(result)].join('\n');
 }
+const icons = new Map(await Promise.all(['favicon-32.png', 'favicon-192.png', 'apple-touch-icon.png']
+  .map(async name => ['/' + name, await readFile(new URL('./assets/' + name, import.meta.url))])));
 const coverCache = new Map();
 async function videoCover(links) {
   for (const link of String(links || '').split('\n')) {
@@ -167,6 +169,11 @@ const server = http.createServer({ maxHeaderSize: 64 * 1024 }, async (req, res) 
       res.setHeader('Content-Security-Policy', res.getHeader('Content-Security-Policy').replace("'self'; style-src", `'self' 'sha256-${portfolioHash}'; style-src`));
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       return res.end(portfolio);
+    }
+    const icon = req.method === 'GET' && icons.get(path === '/favicon.ico' ? '/favicon-32.png' : path);
+    if (icon) {
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=604800' });
+      return res.end(icon);
     }
     const biliCover = /^\/cover\/bilibili\/(BV[0-9A-Za-z]{10})$/.exec(path);
     if (biliCover && req.method === 'GET') {
