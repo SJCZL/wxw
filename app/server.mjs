@@ -161,8 +161,10 @@ function casesHtml(brands) {
       ['>[X] 人<', '><'],
       ['>[谁负责] · 我参与了脚本讨论，提出 [具体建议]<', '>内容策划由品牌方 / 团队完成，我没有参与。<'],
       ['border: 1px solid #151314; color: #5E5A58; border-radius: 3px;">拍摄</span><span data-case="role2" style="font-size: 15px; line-height: 1.8; color: #5E5A58;">[谁负责]<',
-       'background: #151314; color: #F5F4F1; border-radius: 3px;">AI 生成</span><span data-case="role2" style="font-size: 15px; line-height: 1.8;">按脚本和分镜用即梦、LibTV 生成镜头，片中画面几乎全部由 AI 生成；同时控制角色一致、修复画面瑕疵。<'],
-      ['>从 [X] 小时素材里粗剪、精剪到定版，前后出了 [X] 版。<', '>从生成的素材里挑镜头、组接、卡节奏，一直剪到定版。<'],
+       brand.footage === 'live'
+         ? 'background: #151314; color: #F5F4F1; border-radius: 3px;">拍摄</span><span data-case="role2" style="font-size: 15px; line-height: 1.8;">现场实拍，口播和工地实景镜头都由我拍摄。<'
+         : 'background: #151314; color: #F5F4F1; border-radius: 3px;">AI 生成</span><span data-case="role2" style="font-size: 15px; line-height: 1.8;">按脚本和分镜用即梦、LibTV 生成镜头，片中画面几乎全部由 AI 生成；同时控制角色一致、修复画面瑕疵。<'],
+      ['>从 [X] 小时素材里粗剪、精剪到定版，前后出了 [X] 版。<', `>从${brand.footage === 'live' ? '实拍' : '生成的'}素材里挑镜头、组接、卡节奏，一直剪到定版。<`],
       ['>调色</span>', '>调色包装</span>'],
       ['>[色调方向，为什么这样调]<', '>统一调色，字幕包装、转场特效和音频精修。<'],
       ['class="case-player">视频待添加</div>', `class="case-player"><div class="reel-row">${reelsHtml(brand)}</div></div>`],
