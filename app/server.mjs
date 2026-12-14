@@ -105,6 +105,23 @@ async function videoLinks(raw, limit) {
   }
   return [...new Set(result)].join('\n');
 }
+async function videoCover(links) {
+  for (const link of String(links || '').split('\n')) {
+    const bvid = /^https:\/\/www\.bilibili\.com\/video\/(BV[0-9A-Za-z]{10})$/.exec(link)?.[1];
+    if (!bvid) continue;
+    try {
+      const response = await fetch('https://api.bilibili.com/x/web-interface/view?bvid=' + bvid, {
+        signal: AbortSignal.timeout(8000), headers: { 'User-Agent': 'Mozilla/5.0' }
+      });
+      const pic = (await response.json())?.data?.pic;
+      if (typeof pic !== 'string' || !URL.canParse(pic)) continue;
+      const url = new URL(pic);
+      url.protocol = 'https:';
+      if (url.hostname.endsWith('.hdslb.com')) return url.href;
+    } catch {}
+  }
+  return '';
+}
 const json = (res, code, value) => {
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
   res.end(JSON.stringify(value));
@@ -307,6 +324,7 @@ const server = http.createServer({ maxHeaderSize: 64 * 1024 }, async (req, res) 
       const files = Array.isArray(value.files) ? [...new Set(value.files)] : [];
       const text = typeof value.text === 'string' ? value.text.trim() : '';
       const videoUrl = await videoLinks(value.videoUrl, 6);
+      const cover = await videoCover(videoUrl);
       const caseFields = {};
       if (value.slot === 'work/advert') {
         for (const [key, content] of Object.entries(value.caseFields ?? {})) {
@@ -322,7 +340,7 @@ const server = http.createServer({ maxHeaderSize: 64 * 1024 }, async (req, res) 
           throw fail(400, '找不到所选素材');
         }
         const previous = list.find(item => item.slot === value.slot && !item.mime);
-        const entry = { id: previous?.id || randomBytes(16).toString('hex'), slot: value.slot, ...fields, files, text, videoUrl, caseFields };
+        const entry = { id: previous?.id || randomBytes(16).toString('hex'), slot: value.slot, ...fields, files, text, videoUrl, cover, caseFields };
         return [...list.filter(item => item !== previous).map(item => item.slot === value.slot && item.mime
           ? { ...item, published: fields.published && files.includes(item.id) } : item), entry];
       });
