@@ -140,6 +140,26 @@ function shelvesHtml(brands) {
     return `<article class="brand-shelf"><header><span class="no">${String(index + 1).padStart(2, '0')}</span><h3>${escapeHtml(brand.brand)}</h3><p>${escapeHtml(brand.meta || '')} · ${brand.items.length} 条</p>${link}</header>${summary}<div class="reel-row">${reelsHtml(brand)}</div></article>`;
   }).join('');
 }
+function fillCase(html, slug, content) {
+  if (!content) return html;
+  const set = (key, inner) => {
+    html = html.replace(new RegExp(`<(\\w+)([^>]*\\sdata-case="${key}"[^>]*)>[\\s\\S]*?</\\1>`), (_, tag, attrs) => `<${tag}${attrs}>${inner}</${tag}>`);
+  };
+  const labels = ['开场', '卖点', '收尾'];
+  let frame = 0;
+  html = html.replace(/<div data-site-image( style="[^"]*")>\[关键帧\]<\/div>/g, (match, style) => {
+    frame += 1;
+    return content.beats?.[frame - 1] ? `<div data-site-image class="site-visual keyframe"${style}><img src="/showcase/${slug}-k${frame}.jpg" alt="" loading="lazy"></div>` : match;
+  });
+  (content.beats || []).slice(0, 3).forEach((beat, index) => {
+    set('time' + (index + 1), escapeHtml(beat.time));
+    if (beat.label && labels[index]) html = html.replace(`>${labels[index]}<`, `>${escapeHtml(beat.label)}<`);
+    set('decision' + (index + 1), `<strong style="font-weight: 700;">${escapeHtml(beat.title)}</strong> ${escapeHtml(beat.text)}<br><span style="color: #5E5A58;">理由：${escapeHtml(beat.reason)}</span>`);
+  });
+  (content.shots || []).slice(0, 3).forEach((row, r) => row.slice(0, 4).forEach((cell, c) => set(`script${r + 1}${c + 1}`, escapeHtml(cell))));
+  if (content.video) html = html.replace('>按时间码记录关键剪辑决定，以及做这些选择的理由。<', `>以《${escapeHtml(content.video)}》为例，按时间码记录关键剪辑决定和理由。<`);
+  return html;
+}
 function casesHtml(brands) {
   const start = portfolio.indexOf('<main data-page="work/advert"');
   const template = portfolio.slice(start, portfolio.indexOf('</main>', start) + 7);
@@ -177,7 +197,7 @@ function casesHtml(brands) {
       if (!html.includes(from)) throw new Error('案例模板缺少 ' + from);
       html = html.replace(from, to);
     }
-    return html;
+    return fillCase(html, caseSlug(brand), brand.case);
   }).join('\n');
 }
 const coverCache = new Map();
