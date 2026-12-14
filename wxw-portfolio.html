@@ -72,7 +72,10 @@ button:disabled{cursor:default}
 @media (max-width:700px){.entry.work-entry .entry-cover.douyin-strip,.entry .entry-cover.douyin-strip{aspect-ratio:1/1!important}}
 .entry.douyin-card{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:40px!important}
 .douyin-card>.card-text{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
-.douyin-strip iframe{height:100%;width:auto;aspect-ratio:9/16;max-width:100%;border:0;display:block;background:#151314}
+.entry .entry-cover.douyin-strip{position:relative}
+.dy-clip{position:absolute;top:0;left:50%;width:324px;height:672px;overflow:hidden;transform:translateX(-50%) scale(var(--s,.56));transform-origin:top center}
+.dy-clip-static{width:324px;height:672px;max-width:100%;overflow:hidden;margin:0 auto;border-radius:10px;background:#151314}
+.dy-clip iframe,.dy-clip-static iframe,.case-player .dy-clip-static iframe,.saved-entry .dy-clip-static iframe,.video-cell .dy-clip-static iframe,.site-visual .dy-clip-static iframe{width:324px!important;height:720px!important;max-height:none!important;max-width:none!important;aspect-ratio:auto!important;border:0;display:block;margin:0}
 .inline-entry-tools textarea{width:100%;padding:.6rem;font:inherit;background:var(--surface,#F5F4F1);color:var(--ink);border:2px solid var(--ink);border-radius:10px;resize:vertical}
 .inline-entry-tools input[type=url]{max-width:min(100%,22rem);min-width:0;padding:.45rem;border:1px solid #151314;border-radius:.35rem;font:inherit}
 [data-case]{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -881,8 +884,12 @@ if (location.protocol !== 'file:') {
         src: embed.src, title: embed.site + '视频', loading: 'lazy', allowfullscreen: '',
         referrerpolicy: embed.vertical ? 'strict-origin-when-cross-origin' : 'no-referrer'
       });
-      if (embed.vertical) frame.classList.add('vertical');
-      container.append(frame);
+      if (embed.vertical) {
+        frame.setAttribute('scrolling', 'no');
+        const clip = control('div', undefined, { class: 'dy-clip-static' });
+        clip.append(frame);
+        container.append(clip);
+      } else container.append(frame);
     } else if (/\.(mp4|webm)$/i.test(url.pathname)) {
       container.append(control('video', undefined, { src: url.href, controls: '', playsinline: '', preload: 'metadata' }));
     }
@@ -928,10 +935,15 @@ if (location.protocol !== 'file:') {
             control('span', '▶ 播放', { class: 'play-badge' }));
           cardCover.classList.add('entry-cover');
         } else if (cardCover && douyinIds.length) {
-          cardCover.replaceChildren(...douyinIds.slice(0, 1).map(vid => control('iframe', undefined, {
-            src: 'https://open.douyin.com/player/video?vid=' + vid + '&autoplay=0', title: '抖音视频',
-            allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin'
-          })));
+          const clip = control('div', undefined, { class: 'dy-clip' });
+          clip.append(control('iframe', undefined, {
+            src: 'https://open.douyin.com/player/video?vid=' + douyinIds[0] + '&autoplay=0', title: '抖音视频',
+            allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin', scrolling: 'no'
+          }));
+          cardCover.replaceChildren(clip);
+          const fit = () => clip.style.setProperty('--s', String(cardCover.clientHeight / 672));
+          new ResizeObserver(fit).observe(cardCover);
+          fit();
           cardCover.classList.add('entry-cover', 'douyin-strip');
           if (!link.querySelector(':scope > .card-text')) {
             const text = control('div', undefined, { class: 'card-text' });
