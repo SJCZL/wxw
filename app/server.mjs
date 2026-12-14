@@ -59,6 +59,52 @@ const types = {
   'video/mp4': '视频', 'video/webm': '视频', 'video/quicktime': '视频',
   'text/plain': '文稿', 'application/pdf': '文稿'
 };
+const shortHosts = new Set(['b23.tv', 'v.douyin.com']);
+async function expandShort(raw) {
+  let url = new URL(raw);
+  for (let hop = 0; hop < 4 && shortHosts.has(url.hostname); hop++) {
+    url.protocol = 'https:';
+    const response = await fetch(url, {
+      redirect: 'manual', signal: AbortSignal.timeout(8000),
+      headers: { 'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148' }
+    }).catch(() => null);
+    const next = response?.headers.get('location');
+    if (!next) throw fail(400, '短链接解析失败，请粘贴视频的完整链接');
+    url = new URL(next, url);
+  }
+  return url;
+}
+function canonicalVideo(url) {
+  const host = url.hostname.replace(/^(www|m)\./, '');
+  if (host === 'bilibili.com') {
+    const id = /^\/video\/(BV[0-9A-Za-z]{10})(?:\/|$)/.exec(url.pathname)?.[1];
+    if (id) return 'https://www.bilibili.com/video/' + id;
+  }
+  if (host === 'douyin.com' || host === 'iesdouyin.com') {
+    const id = /^\/(?:video|share\/video)\/(\d{15,21})(?:\/|$)/.exec(url.pathname)?.[1];
+    if (id) return 'https://www.douyin.com/video/' + id;
+  }
+  return null;
+}
+async function videoLinks(raw, limit) {
+  const text = typeof raw === 'string' ? raw.trim() : '';
+  if (text.length > 4000) throw fail(400, '视频链接内容太长');
+  const found = text.match(/https?:\/\/[^\s"'<>，。、；！？【】（）]+/g) || [];
+  if (text && !found.length) throw fail(400, '没有找到视频链接，请粘贴以 https:// 开头的链接');
+  if (found.length > limit) throw fail(400, `最多添加 ${limit} 个视频链接`);
+  const result = [];
+  for (const item of found) {
+    if (!URL.canParse(item)) throw fail(400, '视频链接格式不正确');
+    const url = await expandShort(item);
+    const video = canonicalVideo(url);
+    if (!video && shortHosts.has(new URL(item).hostname)) throw fail(400, '短链接没有指向视频，请粘贴视频的完整链接');
+    const link = video ?? url.href;
+    const final = new URL(link);
+    if (final.protocol !== 'https:' || final.username || final.password) throw fail(400, '请填写有效的 HTTPS 视频链接');
+    result.push(link);
+  }
+  return [...new Set(result)].join('\n');
+}
 const json = (res, code, value) => {
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
   res.end(JSON.stringify(value));
@@ -93,7 +139,7 @@ const server = http.createServer({ maxHeaderSize: 64 * 1024 }, async (req, res) 
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
-  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' https:; media-src 'self' https:; frame-src https://player.bilibili.com; frame-ancestors 'self'; base-uri 'none'; form-action 'self'");
+  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' https:; media-src 'self' https:; frame-src https://player.bilibili.com https://open.douyin.com; frame-ancestors 'self'; base-uri 'none'; form-action 'self'");
   try {
     const url = new URL(req.url, 'http://localhost');
     const path = url.pathname;
@@ -235,7 +281,8 @@ const server = http.createServer({ maxHeaderSize: 64 * 1024 }, async (req, res) 
           !['text', 'media'].includes(kind) || !key.split(':')[1].startsWith(kind[0])) {
         throw fail(400, '找不到该页面内容');
       }
-      const value = typeof input.value === 'string' ? input.value.trim() : '';
+      let value = typeof input.value === 'string' ? input.value.trim() : '';
+      if (kind === 'media' && value && URL.canParse(value)) { const url = await expandShort(value); value = canonicalVideo(url) ?? url.href; }
       const file = typeof input.file === 'string' ? input.file : '';
       if (value.length > (kind === 'text' ? 5000 : 2000)) throw fail(400, '内容太长');
       if (kind === 'media' && value &&
@@ -259,11 +306,7 @@ const server = http.createServer({ maxHeaderSize: 64 * 1024 }, async (req, res) 
       const fields = details(value);
       const files = Array.isArray(value.files) ? [...new Set(value.files)] : [];
       const text = typeof value.text === 'string' ? value.text.trim() : '';
-      const videoUrl = typeof value.videoUrl === 'string' ? value.videoUrl.trim() : '';
-      if (videoUrl && (videoUrl.length > 2000 || !URL.canParse(videoUrl) ||
-          new URL(videoUrl).protocol !== 'https:' || new URL(videoUrl).username || new URL(videoUrl).password)) {
-        throw fail(400, '请填写有效的 HTTPS 视频链接');
-      }
+      const videoUrl = await videoLinks(value.videoUrl, 6);
       const caseFields = {};
       if (value.slot === 'work/advert') {
         for (const [key, content] of Object.entries(value.caseFields ?? {})) {

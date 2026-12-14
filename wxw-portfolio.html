@@ -61,6 +61,11 @@ button:disabled{cursor:default}
 .case-player iframe,.case-player video,.case-player img,.saved-entry iframe{width:100%;max-height:75vh;border:0}
 .case-player iframe,.saved-entry iframe{aspect-ratio:16/9;display:block}
 .case-player a{color:#EDEBE8;text-decoration:underline}
+.case-player iframe.vertical,.saved-entry iframe.vertical,.site-visual iframe.vertical,.hero-cover iframe.vertical{aspect-ratio:9/16;width:min(100%,360px);height:auto;max-height:80vh;margin:0 auto}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;width:100%;align-items:start}
+.video-cell{display:grid;gap:.5rem;justify-items:center;min-width:0}
+.video-cell iframe{width:100%}
+.inline-entry-tools textarea{width:100%;padding:.6rem;font:inherit;background:var(--surface,#F5F4F1);color:var(--ink);border:2px solid var(--ink);border-radius:10px;resize:vertical}
 .inline-entry-tools input[type=url]{max-width:min(100%,22rem);min-width:0;padding:.45rem;border:1px solid #151314;border-radius:.35rem;font:inherit}
 [data-case]{white-space:pre-wrap;overflow-wrap:anywhere}
 .site-edit-toggle{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;gap:.5rem;padding:.5rem 1rem;background:#EDEBE8}
@@ -837,15 +842,39 @@ if (location.protocol !== 'file:') {
     node.setAttribute('data-placeholder', '点这里填写' + label);
     node.classList.add('editable-content');
   }
+  function videoEmbed(url) {
+    const host = url.hostname.replace(/^(www|m)\./, '');
+    if (host === 'bilibili.com') {
+      const bvid = /^\/video\/(BV[0-9A-Za-z]{10})(?:\/|$)/.exec(url.pathname)?.[1];
+      if (bvid) return { site: 'B 站', vertical: false, src: 'https://player.bilibili.com/player.html?bvid=' + bvid + '&autoplay=0' };
+    }
+    if (host === 'douyin.com' || host === 'iesdouyin.com') {
+      const vid = /^\/(?:video|share\/video)\/(\d{15,21})(?:\/|$)/.exec(url.pathname)?.[1];
+      if (vid) return { site: '抖音', vertical: true, src: 'https://open.douyin.com/player/video?vid=' + vid + '&autoplay=0' };
+    }
+    return null;
+  }
+  function renderVideoLinks(value, container) {
+    const urls = String(value || '').split(/\s+/).filter(item => URL.canParse(item)).map(item => new URL(item));
+    if (urls.length < 2) return urls.forEach(url => renderVideoLink(url, container));
+    const grid = control('div', undefined, { class: 'video-grid' });
+    for (const url of urls) {
+      const cell = control('div', undefined, { class: 'video-cell' });
+      renderVideoLink(url, cell);
+      grid.append(cell);
+    }
+    container.append(grid);
+  }
   function renderVideoLink(url, container) {
-    const link = control('a', '打开视频链接', { href: url.href, target: '_blank', rel: 'noopener noreferrer' });
-    const bvid = url.hostname === 'www.bilibili.com' || url.hostname === 'bilibili.com'
-      ? /^\/video\/(BV[0-9A-Za-z]{10})(?:\/|$)/.exec(url.pathname)?.[1] : null;
-    if (bvid) {
-      container.append(control('iframe', undefined, {
-        src: 'https://player.bilibili.com/player.html?bvid=' + bvid + '&autoplay=0',
-        title: 'B 站视频', loading: 'lazy', allowfullscreen: '', referrerpolicy: 'no-referrer'
-      }));
+    const embed = videoEmbed(url);
+    const link = control('a', embed ? '在' + embed.site + '打开' : '打开视频链接', { href: url.href, target: '_blank', rel: 'noopener noreferrer' });
+    if (embed) {
+      const frame = control('iframe', undefined, {
+        src: embed.src, title: embed.site + '视频', loading: 'lazy', allowfullscreen: '',
+        referrerpolicy: embed.vertical ? 'strict-origin-when-cross-origin' : 'no-referrer'
+      });
+      if (embed.vertical) frame.classList.add('vertical');
+      container.append(frame);
     } else if (/\.(mp4|webm)$/i.test(url.pathname)) {
       container.append(control('video', undefined, { src: url.href, controls: '', playsinline: '', preload: 'metadata' }));
     }
@@ -889,7 +918,7 @@ if (location.protocol !== 'file:') {
       const mediaArea = player || page.querySelector('.saved-entry');
       if (mediaArea && entry?.videoUrl) {
         if (player) player.replaceChildren();
-        renderVideoLink(new URL(entry.videoUrl), mediaArea);
+        renderVideoLinks(entry.videoUrl, mediaArea);
       }
       if (player && entry?.files.length) {
         if (!entry.videoUrl) player.replaceChildren();
@@ -929,8 +958,9 @@ if (location.protocol !== 'file:') {
         };
         if (player) uploadLabel.firstChild.textContent = '＋ 上传图片 / 视频';
         form.append(uploadLabel, selection);
-        const videoUrl = control('input', undefined, {
-          type: 'url', name: 'videoUrl', placeholder: 'https://www.bilibili.com/video/…', maxlength: '2000'
+        const videoUrl = control('textarea', undefined, {
+          name: 'videoUrl', rows: '3', maxlength: '4000',
+          placeholder: '粘贴 B 站或抖音视频链接，一行一个，最多 6 个。直接粘贴 App 里的分享文字也可以。'
         });
         videoUrl.value = entry?.videoUrl || '';
         field(form, '视频链接', videoUrl);
@@ -1093,8 +1123,9 @@ if (location.protocol !== 'file:') {
     }
     node.replaceChildren();
     node.classList.add('site-visual');
-    const image = record.mime?.startsWith('image/') || /\.(jpe?g|png|webp|gif|avif)(?:[?#]|$)/i.test(src) ||
-      (!record.file && !/混剪|视频|成片/.test(label));
+    const embeddable = !record.file && URL.canParse(src) && videoEmbed(new URL(src));
+    const image = !embeddable && (record.mime?.startsWith('image/') || /\.(jpe?g|png|webp|gif|avif)(?:[?#]|$)/i.test(src) ||
+      (!record.file && !/混剪|视频|成片/.test(label)));
     if (image) node.append(control('img', undefined, { src, alt: label, loading: 'lazy' }));
     else if (record.file) node.append(control('video', undefined, { src, controls: '', playsinline: '', preload: 'metadata' }));
     else renderVideoLink(new URL(src), node);
