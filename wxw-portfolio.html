@@ -220,7 +220,6 @@ main[data-page=home] footer{border-top:2px solid var(--ink)!important}
 <a href="#top">首页</a>
 <a href="#work">作品</a>
 <a href="#projects">项目</a>
-<a href="#notes">文章</a>
 <a href="#about">关于我</a>
 </nav>
 <div class="home-location" data-profile="headerLocation">上海 · 新媒体策划</div>
@@ -230,7 +229,7 @@ main[data-page=home] footer{border-top:2px solid var(--ink)!important}
 <div class="hero-copy">
 <p class="hero-eyebrow">新媒体作品集 · 2026</p>
 <h1 class="hello-heading" data-profile="headline">wxw</h1>
-<p class="hello-intro" data-profile="heroIntro">在上海做新媒体策划，主要做商业/品牌宣传视频的策划与剪辑，这里记录我的作品、项目和文章。</p>
+<p class="hello-intro" data-profile="heroIntro">在上海做新媒体策划，主要做商业/品牌宣传视频的策划与剪辑，这里记录我的作品和项目。</p>
 <div class="hero-actions">
 <a href="#work" class="btn btn-primary">查看作品</a>
 <a href="#contact" class="btn btn-ghost">联系合作</a>
@@ -530,7 +529,7 @@ main[data-page=home] footer{border-top:2px solid var(--ink)!important}
 <script>
 const pages = [...document.querySelectorAll('[data-page]')];
 let active;
-const sectionIds = ['top', 'work', 'projects', 'notes', 'about', 'contact'];
+const sectionIds = ['top', 'work', 'projects', 'about', 'contact'];
 const navigation = [...document.querySelectorAll('.home-header nav a')];
 let swipeMotion;
 let sectionMotion;
@@ -538,7 +537,7 @@ function navigate() {
   const key = location.hash.slice(1);
   const motion = swipeMotion?.destination === key ? swipeMotion : null;
   swipeMotion = null;
-  const target = pages.find(page => page.dataset.page === key) || pages[0];
+  const target = pages.find(page => page.dataset.page === key && !key.startsWith('notes/')) || pages[0];
   const sectionKey = key === 'contact' ? 'about' : sectionIds.includes(key) ? key : 'top';
   for (const page of pages) page.hidden = page !== target;
   for (const id of sectionIds) {
@@ -574,7 +573,7 @@ function navigate() {
 }
 window.addEventListener('hashchange', navigate);
 navigate();
-const swipePages = ['top', 'work', 'projects', 'notes', 'about'];
+const swipePages = ['top', 'work', 'projects', 'about'];
 const swipeSurface = pages[0];
 function canSwipe(target, trackpad = false) {
   if (active !== swipeSurface || document.body.classList.contains('site-editing') ||
